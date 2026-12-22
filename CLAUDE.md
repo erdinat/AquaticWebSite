@@ -102,6 +102,46 @@ Tüm sayfalardaki hardcoded `#0050b3`/`#00b4d8`/`#0077b6`/`#003a8c` hex değerle
 
 ## ✅ Tamamlanan İyileştirmeler
 
+### 📱 Telefonlar için ayrı tasarım (Stitch) (22 Aralık 2026)
+
+768px altında site Stitch tasarımını kullanır, **768px ve üstü eskisiyle birebir aynıdır** (44 sayfa/genişlik ölçümüyle doğrulandı). Kod `src/mobile/`: `MobileHeader/Footer/Bar` (`MainLayout`), `MobileHome`, `MobileProducts`, `MobileContactRows`; ayrım `useIsMobile()` ile.
+
+- Tüm stiller `mobile.css`'te ve `.ant-layout.m-app` ile başlar; bu sınıf sadece telefonda eklenir. Telefon düzeltmeleri sayfa CSS'lerine değil buraya yazılmalı.
+- Ana sayfaya yeni bölüm eklenirse `MobileHome.jsx`'e de eklenmeli, otomatik gelmez. Hizmet, kurumsal, kara kutu, kariyer ve gizlilik sayfaları aynı JSX'i kullanır.
+- Telefonda ürün detayı `/products?p=<id>`; "Teklif Al" iletişim formunu ürün adı konu olarak dolu açar (`location.state`).
+- WhatsApp numarası ve domaine göre e-posta `src/data/contactInfo.js`'te.
+- Stitch'teki uydurma haber, ürün ve teknik iddialar kullanılmadı.
+
+### 📸 Transwind'in gerçek fotoğraf, metin ve logosu eklendi (22 Aralık 2026)
+
+Kullanıcı isteğiyle transwindtech.com'daki 10 makine sayfasının fotoğrafları (`public/images/transwind/machines/`, `units/`, `coil-*.webp`), ünite açıklamaları (5 dile çevrildi: `transwind.features/units/intro`) ve logosu alındı. Aşağıdaki iki notta geçen "fotoğraf/metin kullanılmadı", "yapay zekâ görselleri" ve `highlights` bilgileri artık eskidir.
+
+- Logo kullanıcı isteğiyle kırmızıdan site mavisine (`#0a3d62`) çevrildi; renk değişikliği için Transwind'e sorulması önerildi.
+- Veri `src/transwind/machines.js`'te; hem Transwind sitesi hem Aquatic'in `bobinSarim` detay sayfaları oradan okur.
+- Ana sayfa görselleri de gerçek Transwind fotoğrafı: `home-hero*.webp` (AG Folyo 2. kare), `home-components.webp` (Kademeli YG 2. kare, 16:9 kırpılmış). Fotoğraf değişirse `TranswindSite.jsx`'teki `COMPONENTS` etiket konumları da güncellenmeli. Sitede yapay zekâ görseli ve "Temsili görsel" etiketi kalmadı.
+- Kaynak sitede YG bobin sayfasının Mandrel ve Gezdirme görselleri bozuk (404), o iki ünite görselsiz.
+- Artık kullanılmayan eski görseller (`images/transwind/*-machine*.webp` vb. ve `images/services/winding/*.svg`) diskte duruyor, repoya bilinçli olarak eklenmedi.
+
+### 🏷️ Ayrı Transwind Kazakistan sitesi — yerelde hazır, HENÜZ YAYINLANMADI (22 Aralık 2026)
+
+Kullanıcı Transwind'den izin alındığını bildirdi (22 Aralık 2026; kapsamı ve yazılı metni görülmedi). Site aynı repo/build içinde: `src/transwind/` (`TranswindSite.jsx`, `machines.js`, `.css`), metinler `transwind.*` + `services.bobinSarim.*`. `isTranswindSite()` (`langRouting.js`) sadece `transwind.kz` / `transwind.com.kz` hostname'inde açar; yerelde önizleme `?tw=1` (kapatma `?tw=0`), sadece dev'de çalışır.
+
+- **Tasarım Stitch çıktısından aktarıldı** (ana sayfa + makine sayfası, masaüstü/mobil); Tailwind yok, ölçüler `TranswindSite.css` içinde. 10 makine aynı şablonu kullanır.
+- Stitch'teki e-posta, telefon, adres ve "Kazakistan temsilciliğimiz" ifadesi uydurmaydı, kullanılmadı.
+- `body:has(.tw-site) { overflow-x: visible }` silinmemeli: `html` ve `body`'nin ikisinde birden `overflow-x:hidden` olunca yapışkan menü çalışmıyor.
+- Sitede "yetkili temsilci" ifadesi bilinçli olarak yok; footer siteyi Aquatic'in işlettiğini söyler. Temsilcilik belgesi gelmeden eklenmemeli.
+- **Yayından önce:** alan adı + hosting + ayrı deploy workflow'u; `index.html`'deki statik başlık/canonical, sitemap ve robots hâlâ Aquatic'e ait.
+
+### 🌀 "Bobin Sarım Makinaları" hizmet kategorisi eklendi (22 Aralık 2026)
+
+Yeni `bobinSarim` kategorisi: 10 makine, `/services/category/bobinSarim` + madde başına `/services/<slug>`, 5 dilde, hem `.com.tr` hem `.kz`. İstek başta "Transwind" adıyla geldi (transwindtech.com, Hindistan); **anlaşma/izin olmadığı için adları, fotoğrafları ve metinleri bilinçli olarak kullanılmadı** — sadece genel makine türleri alındı, metinler özgün. Sonradan izin bildirildi, bkz. ayrı Transwind sitesi notu.
+
+- Kart/hero görselleri kendi çizdiğimiz çalışma prensibi şemaları (`public/images/services/winding/*.svg`), gerçek ürün fotoğrafı değil. Gerçek atölye fotoğrafı gelince `serviceDetailContent.js`'teki `heroImage` değiştirilmeli.
+- `/services` ızgarasında 7. kart (`.kz`'de 5.) tam genişlikte bant olarak duruyor.
+- Eski `bobin-sarim-makinalari` hizmeti (Endüstri) sadece **bakım-onarım** olarak yeniden yazıldı; Aquatic sarım makinesi imal etmiyor.
+- **Makineleri Transwind üretiyor (kullanıcı teyidi, 22 Aralık 2026):** kategori adı "Transwind Sarım Makineleri" oldu; `ServiceDetailPage.jsx` bu kategoride "Üretim Kabiliyeti" yerine `transwind.supply.*` metinlerini gösterir. "Biz imal ediyoruz" ifadesi eklenmemeli.
+- `main`'e push otomatik canlıya deploy eder.
+
 ### 🖼️ Favicon yenilendi — eski marka öncesi gradyan yerine damla logosu (28 Ağustos 2026)
 
 Kullanıcı iki görsel paylaştı: mavi bir su damlası + baloncuklar logosu, ve mevcut favicon'un tarayıcıda nasıl göründüğünü gösteren bir ekran görüntüsü ("Ana Sayfa" yanındaki mavi daire+"A"), ikincisinin birincisiyle değiştirilmesini istedi. Kök tespit: `public/favicon.svg` 21 Ağustos'taki marka yenilemesinden beri hiç güncellenmemişti — hâlâ eski `#0050b3→#00b4d8` (parlak mavi-camgöbeği gradyan) ile basit bir daire+"A" harfiydi, CLAUDE.md'nin "Marka Yenileme" bölümünün kurtulmaya çalıştığı tam da bu görünümdü.

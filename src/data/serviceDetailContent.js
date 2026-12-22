@@ -156,6 +156,7 @@ export const DETAIL_DATA = {
     'bobin-sarim-makinalari': {
         categoryKey: 'endustri',
         itemKey: 'bobinSarimMakinalari',
+        maintenanceOnly: true, // Aquatic services these machines, doesn't build them
         heroImage: '/images/services/detail/makina-bobinSarimMakinalari.webp',
         materialsImage: '/images/services/quote/bobin-sarim-makinalari-materials.webp',
         capabilityImage: '/images/services/quote/bobin-sarim-makinalari-capability.webp',
@@ -202,6 +203,68 @@ export const DETAIL_DATA = {
         heroImage: '/images/services/detail/elektronikOtomasyon-otomasyonEntegrasyon.webp',
         materialsImage: '/images/services/quote/otomasyon-entegrasyon-materials.webp',
         capabilityImage: '/images/services/quote/otomasyon-entegrasyon-capability.webp',
+    },
+    // Transwind winding machines — manufactured by Transwind, not Aquatic
+    // (ServiceDetailPage swaps its "we manufacture" copy). Photos are Transwind's, used with their permission.
+    'ag-bobin-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'agBobin',
+        heroImage: '/images/transwind/machines/lv-coil-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'yg-bobin-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'ygBobin',
+        heroImage: '/images/transwind/machines/hv-coil-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'ag-folyo-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'agFolyo',
+        heroImage: '/images/transwind/machines/lv-foil-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'yg-folyo-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'ygFolyo',
+        heroImage: '/images/transwind/machines/hv-foil-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'kenar-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'kenarSarim',
+        heroImage: '/images/transwind/machines/edge-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'masaustu-bobin-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'masaustu',
+        heroImage: '/images/transwind/machines/bench-top-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'toroid-nuve-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'toroidNuve',
+        heroImage: '/images/transwind/machines/toroidal-core-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'toroid-bobin-sarim-makinesi': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'toroidBobin',
+        heroImage: '/images/transwind/machines/toroidal-coil-winding-machine-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'boy-kesme-hatti': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'boyKesme',
+        heroImage: '/images/transwind/machines/cut-to-length-line-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
+    },
+    'kademeli-izolasyonlu-yg-sarim': {
+        categoryKey: 'bobinSarim',
+        itemKey: 'kademeliYg',
+        heroImage: '/images/transwind/machines/hv-coil-winding-graded-insulation-1.webp',
+        capabilityImage: '/images/services/quote/trafo-ekipmanlari-capability.webp',
     },
 };
 

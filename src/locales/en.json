@@ -274,9 +274,9 @@
                     "detail": "Design, manufacturing, and maintenance of special-purpose production equipment used in transformer manufacturing facilities are provided. Mechanical solutions that improve process efficiency are developed considering the industry's technical requirements."
                 },
                 "bobinSarimMakinalari": {
-                    "title": "Coil Winding Machines and Repair Services",
-                    "desc": "Manufacturing and maintenance-repair of coil winding machines.",
-                    "detail": "Design, manufacturing, and installation of coil winding machines used in electric motor and transformer production, as well as periodic maintenance and repair services for existing machines, are offered. Technical support is provided to preserve winding precision and machine performance."
+                    "title": "Coil Winding Machine Maintenance and Repair",
+                    "desc": "Periodic maintenance and repair for existing coil winding machines.",
+                    "detail": "We carry out periodic maintenance and repair of existing coil winding machines used in electric motor and transformer production. Technical support is provided to preserve winding precision and machine performance."
                 },
                 "bobinSarimManderelleri": {
                     "title": "Coil Winding Mandrels",
@@ -313,6 +313,62 @@
                     "title": "Electronics and Automation",
                     "desc": "Integration of industrial automation and control systems.",
                     "detail": "Automation infrastructure (PLC, SCADA, sensor integration, control panels) is designed and commissioned for production lines, ship systems, and industrial facilities. Electronic design and automation competencies are combined to offer end-to-end smart system solutions."
+                }
+            }
+        },
+        "bobinSarim": {
+            "title": "Transwind Winding Machines",
+            "desc": "Coil, foil and toroidal winding machines and core-steel cut-to-length lines manufactured by Transwind.",
+            "items": {
+                "agBobin": {
+                    "title": "LV Coil Winding Machine",
+                    "desc": "Horizontal machine that winds low-voltage transformer coils from large-section conductors.",
+                    "detail": "A low-voltage winding has few turns but a large conductor section. The machine is therefore designed around a high-torque drive and a frame that carries heavy coils safely."
+                },
+                "ygBobin": {
+                    "title": "HV Coil Winding Machine",
+                    "desc": "Machine that lays fine conductor in even layers for high-voltage coils.",
+                    "detail": "A high-voltage winding consists of many fine turns. Moving the wire guide in step with the mandrel and holding tension constant keeps the layers free of gaps."
+                },
+                "agFolyo": {
+                    "title": "LV Foil Winding Machine",
+                    "desc": "Machine that winds low-voltage coils from wide metal foil and insulation instead of wire.",
+                    "detail": "In foil winding, each turn is a single conductor sheet covering the full coil height. Foil and insulation are fed together, and edge alignment directly determines coil quality."
+                },
+                "ygFolyo": {
+                    "title": "HV Foil Winding Machine",
+                    "desc": "Machine that winds high-voltage coils as groups of narrow foil discs.",
+                    "detail": "The coil is made of foil discs set side by side on one axis. Winding them aligned and at equal tension helps distribute voltage evenly along the coil."
+                },
+                "kenarSarim": {
+                    "title": "Edge Winding Machine",
+                    "desc": "Machine that bends flat conductor on its narrow edge to form a single-layer coil.",
+                    "detail": "In edge winding, flat conductor is bent on its narrow edge rather than its wide face. The resulting single-layer coil is compact and releases heat more easily."
+                },
+                "masaustu": {
+                    "title": "Bench-Top Coil Winding Machine",
+                    "desc": "Compact winding machine for small coils, prototypes and low-volume production.",
+                    "detail": "With its small footprint, this machine suits workshops, laboratories and repair units winding small transformer, relay and sensor coils."
+                },
+                "toroidNuve": {
+                    "title": "Toroidal Core Winding Machine",
+                    "desc": "Machine that winds electrical steel strip into a ring to produce toroidal cores.",
+                    "detail": "A toroidal core is formed by winding thin magnetic steel strip tightly onto itself. Leaving no gaps between layers matters for the magnetic efficiency of the core."
+                },
+                "toroidBobin": {
+                    "title": "Toroidal Coil Winding Machine",
+                    "desc": "Machine that winds conductor around a ring-shaped core using a shuttle.",
+                    "detail": "On a closed ring core, the conductor must pass through the centre hole on every turn. The shuttle ring makes this pass while the core slowly rotates, spreading the turns evenly."
+                },
+                "boyKesme": {
+                    "title": "Cut-to-Length Line",
+                    "desc": "Line that uncoils electrical steel for transformer cores and cuts it to the required length and angle.",
+                    "detail": "The line performs uncoiling, straightening, measured feeding, cutting and stacking in sequence. Cutting accuracy and burr level affect how well the core joints fit."
+                },
+                "kademeliYg": {
+                    "title": "HV Coil Winding Machine with Graded Layer Insulation",
+                    "desc": "Winding machine for high-voltage coils whose layer insulation varies in steps.",
+                    "detail": "The voltage between layers is not the same along the whole coil. Graded insulation varies the thickness as needed, which can reduce excess material and coil volume."
                 }
             }
         },
@@ -521,12 +577,12 @@
             },
             "bobin-sarim-makinalari": {
                 "materials": [
-                    "Structural Steel Frame",
-                    "Precision Drive Motors",
-                    "Control Electronics"
+                    "Drive Motors",
+                    "Control Electronics",
+                    "Mechanical Components"
                 ],
-                "materialsBody": "Coil winding machines use precision drive systems that preserve winding accuracy and durable structural materials.",
-                "capabilityBody": "We offer design, fabrication, installation and maintenance/repair services for coil winding machines used in electric motor and transformer production."
+                "materialsBody": "Maintenance and repair cover the drive system, control electronics and mechanical components that affect winding accuracy.",
+                "capabilityBody": "We offer maintenance and repair services for coil winding machines used in electric motor and transformer production."
             },
             "bobin-sarim-manderelleri": {
                 "materials": [
@@ -577,6 +633,85 @@
                 ],
                 "materialsBody": "Automation infrastructure uses PLC, SCADA hardware and industrial sensors selected according to the application's control requirements.",
                 "capabilityBody": "We design and commission automation infrastructure for production lines, ship systems and industrial facilities, combining electronic design and automation capabilities."
+            },
+            "ag-bobin-sarim-makinesi": {
+                "materials": [
+                    "Flat Copper Conductor",
+                    "Flat Aluminium Conductor",
+                    "Paper Insulation"
+                ],
+                "materialsBody": "Winding is possible with one or several flat conductors in parallel. Conductor type and section are defined for the coil to be produced when the machine is designed."
+            },
+            "yg-bobin-sarim-makinesi": {
+                "materials": [
+                    "Enamelled Copper Wire",
+                    "Enamelled Aluminium Wire",
+                    "Layer Insulation Paper"
+                ],
+                "materialsBody": "Fine enamelled wire must be wound without damaging its coating. The wire path and tensioning are chosen for the wire diameter range in use."
+            },
+            "ag-folyo-sarim-makinesi": {
+                "materials": [
+                    "Copper Foil",
+                    "Aluminium Foil",
+                    "Insulation Film and Paper"
+                ],
+                "materialsBody": "Foil and insulation are fed from separate decoilers. The number and width of decoilers are planned around the material rolls in use."
+            },
+            "yg-folyo-sarim-makinesi": {
+                "materials": [
+                    "Narrow Aluminium Foil",
+                    "Narrow Copper Foil",
+                    "Insulation Film"
+                ],
+                "materialsBody": "Narrow foil strips are wound together with the insulation film between them. Strip width and disc count come from the coil design."
+            },
+            "kenar-sarim-makinesi": {
+                "materials": [
+                    "Flat Copper Conductor",
+                    "Flat Aluminium Conductor",
+                    "Enamelled Flat Wire"
+                ],
+                "materialsBody": "Section ratio and bending radius are considered together so the conductor neither wrinkles nor thins as it bends."
+            },
+            "masaustu-bobin-sarim-makinesi": {
+                "materials": [
+                    "Fine Enamelled Wire",
+                    "Plastic Bobbin",
+                    "Insulation Tape"
+                ],
+                "materialsBody": "Fixtures are used that work with small-diameter enamelled wire and different bobbin shapes."
+            },
+            "toroid-nuve-sarim-makinesi": {
+                "materials": [
+                    "Electrical Steel Strip",
+                    "Amorphous Strip",
+                    "Nanocrystalline Strip"
+                ],
+                "materialsBody": "Magnetic strip is sensitive to mechanical stress. The strip path and tension are set to preserve the material's properties."
+            },
+            "toroid-bobin-sarim-makinesi": {
+                "materials": [
+                    "Enamelled Copper Wire",
+                    "Insulation Tape",
+                    "Toroidal Core"
+                ],
+                "materialsBody": "Shuttle size is chosen for the core's inner diameter and the wire section. The same principle can also be used for insulation taping."
+            },
+            "boy-kesme-hatti": {
+                "materials": [
+                    "Grain-Oriented Electrical Steel",
+                    "Non-Oriented Electrical Steel"
+                ],
+                "materialsBody": "Coil width, sheet thickness and cut shape determine the layout of the line."
+            },
+            "kademeli-izolasyonlu-yg-sarim": {
+                "materials": [
+                    "Enamelled Wire",
+                    "Insulation Paper",
+                    "Insulation Film"
+                ],
+                "materialsBody": "Wire and insulation feeds work in coordination. The insulation grading plan is taken from the coil design."
             }
         },
         "serviceDetail": {
@@ -597,7 +732,9 @@
             "formSubmitting": "Sending...",
             "formSuccess": "Your request has been received, we will get back to you shortly.",
             "formError": "Something went wrong, please try again or email us directly.",
-            "backToServices": "Back to Services"
+            "backToServices": "Back to Services",
+            "maintenanceScopeTitle": "Maintenance Scope",
+            "maintenanceTitle": "Maintenance and Repair Service"
         },
         "kzOverrides": {
             "boruDonatim": {
@@ -1108,5 +1245,179 @@
         "title": "From Turkey to Kazakhstan",
         "subtitle": "A short film introducing our bridge of experience and technology.",
         "playLabel": "Play video"
+    },
+    "transwind": {
+        "region": "Kazakhstan",
+        "language": "Language",
+        "getQuote": "Get a quote",
+        "machine": "Machine",
+        "seeMachines": "See the machines",
+        "machinesTitle": "Machines",
+        "allMachines": "All machines",
+        "heroTitle": "Winding machines for transformer production",
+        "heroText": "Coil, foil and toroidal winding machines and core-steel cutting lines.",
+        "quoteText": "Tell us the coil dimensions and conductor type you need, and we will reply with a suitable machine.",
+        "operator": "This website is operated by Aquatic. The Transwind name and brand belong to Transwind Technologies Private Limited.",
+        "features": {
+            "hmi": "PLC control system. Hundreds of winding programs can be stored; all movements can also be controlled manually by the operator.",
+            "headstock": "Consists of the mandrel on which the coil is wound, an HMI to control the process and a tailstock supporting the winding unit.",
+            "tailAlign": "Secures the perfect alignment of the mandrel.",
+            "tailUnload": "Designed to ease unloading of the wound coil; it also secures the perfect alignment of the mandrel.",
+            "tailSwivel": "Keeps the mandrel aligned. Supplied as a swivel tailstock with a pneumatic cylinder for the swivel movement.",
+            "tailFace": "Keeps the mandrel aligned. A heavy-duty tailstock with face plate and horizontal movement allows easy loading and unloading of coils.",
+            "tailBench": "A heavy-duty swivel tailstock allows easy loading and unloading of coils and keeps the mandrel aligned. Horizontal movement is manual.",
+            "bobbinRack": "Loads the raw material. A horizontal ground-mounted bobbin loader takes a customisable number of bobbins, each with a tensioning shaft and pneumatic disc brake.",
+            "bobbinRail": "Loads the raw material. The number of bobbins is customisable and the guiding system moves freely left and right on rails.",
+            "mandrelExpand": "Where the coil is wound. Supplied with a round expandable mandrel (max. 300 mm diameter) or an oblong/oval mandrel.",
+            "mandrelEdge": "Where the coil is wound; designed for edge winding to the specified coil design.",
+            "wireGuide": "Guides the wire from the de-coiler to the winding unit with rollers suitable for different conductors.",
+            "traverse": "Maintains the movement of the conductor throughout winding.",
+            "traverseTension": "Maintains conductor movement throughout winding; closed-loop torque-mode control keeps the tension stable.",
+            "traverseServo": "Works from the conductor thickness entered on the HMI; driven by an AC servo motor synchronised with the tailstock traverse.",
+            "press": "Grips the conductor during winding. Fixed on the traverse unit and operated automatically through the PLC.",
+            "foilCutter": "A cross-over shearing cutter supported by moving rollers cuts without stretching the foil, automatically at the pre-programmed position based on the bus bar position on the coil.",
+            "foilFeeder": "Feeds foil from the de-coiler to the mandrel during initial setting and after cutting at cycle end. Motorised units with pneumatic press rollers.",
+            "insulationShaft": "Loads the insulation material. One or two de-coilers fit below the foil stand; the pneumatically expanded shaft has a tension brake and paper tension adjusts automatically.",
+            "insulationMulti": "Loads the insulation material. The number of insulation de-coilers is customisable; shafts are loaded manually and have motorised tensioning.",
+            "align": "Automatic alignment keeps the foil in line with the previous turn. It runs in closed loop and corrects as soon as it senses a 0.5 mm deviation.",
+            "weld": "Welds the bus bar to the foil ends. Both are clamped on the welding jig by pneumatic cylinders and welding starts automatically at the set speed.",
+            "decoilerHydraulic": "Hydraulic collapsible de-coiler for the raw material, driven by a closed-loop asynchronous geared motor to achieve maximum line tension through the main winding motor.",
+            "decoilerTension": "Loads the raw material. Closed-loop torque-mode tension control keeps tension stable throughout winding.",
+            "edgeStrip": "Applies edge strip paper for coil end insulation. Three paper shafts per side with guiding and manual tensioning, adjusted to coil width by screw rod; left and right are independent.",
+            "windingUnit": "The unit where the coil is wound, driven by an AC asynchronous motor and a parallel-shaft gearbox.",
+            "burr": "Smooths and flattens the foil ends with angled, laterally adjustable rollers, reducing transformer failures caused by insulation damaged by edge burrs.",
+            "benchController": "Compact microcontroller-based unit mounted on top of the machine, with 499 program memories, daily production count and power-failure backup.",
+            "benchHead": "Belt-driven by a 0.25 HP 180 VDC PMDC motor. A magnetic brake stops the machine when the program ends; rubber bushes damp vibration and a stepper-driven traverse is built in.",
+            "benchGuide": "Guides the wire during feeding and gives proper tension. A microswitch on the tensioner arm stops the machine if the wire breaks.",
+            "stripFeeder": "Feeds the strip raw material to the winding unit.",
+            "punch": "Punches a hole in the starting end of the CRGO sheet to enable gripping at the start of winding.",
+            "centering": "Keeps the CRGO sheet aligned throughout winding.",
+            "head": "The main component of the winding process, designed for the customer’s product: a slider and belt head for ferrite cores, a belt and gear head for CRGO cores.",
+            "shuttle": "The magazine that carries the conductor, customised to the core dimensions and the number of turns to be wound.",
+            "coreRollers": "Grip the core and rotate it at the pre-programmed pitch. PU-moulded aluminium rollers give easy, tight gripping.",
+            "touch": "PLC-based control system with a 4-inch colour touch-screen HMI.",
+            "servoFeed": "A precise grading encoder, AC servo system and PLC ensure very high feed-length accuracy.",
+            "punchShear": "Punches one or several holes in all laminations at programmable distances; the shearing unit cuts the sheet.",
+            "loop": "Controls sheet feeding by measuring the height of the sheet loop in the buffer pit.",
+            "gradedFeed": "Feeds the insulation paper, with a customisable number of strips for graded layer insulation. Lengths defined on the first coil are applied by the machine to the following ones.",
+            "stitch": "Stitches the insulation paper to the ends of the wound coil.",
+            "flatten": "Flattens and straightens the raw conductor before winding."
+        },
+        "supply": {
+            "title": "Manufacturer: Transwind",
+            "body": "This machine is manufactured by Transwind. Aquatic takes your enquiry, clarifies your coil dimensions and requirements, and handles the quotation.",
+            "materialsTitle": "Materials Processed",
+            "relatedTitle": "Other Transwind Machines"
+        },
+        "menu": "Open menu",
+        "closeMenu": "Close menu",
+        "howTitle": "How it works",
+        "finderTitle": "Which machine do you need?",
+        "namePlaceholder": "Your full name",
+        "machinePlaceholder": "Select a machine",
+        "messagePlaceholder": "Coil dimensions, conductor type or project notes",
+        "componentsTitle": "Key machine components",
+        "componentsText": "Equipment varies by machine; each machine page lists its own scope.",
+        "overview": "Overview",
+        "sectionFeatures": "Features",
+        "materials": "Materials",
+        "quoteNav": "Quote",
+        "unitCol": "Unit",
+        "scopeCol": "Scope and function",
+        "equipmentTitle": "Equipment scope",
+        "breadcrumb": "Breadcrumb",
+        "sections": "Page sections",
+        "whatsapp": "WhatsApp",
+        "whatsappLong": "Message on WhatsApp",
+        "whatsappMessage": "Hello, I would like information about Transwind winding machines.",
+        "whatsappMachine": "Hello, I would like information about the {{machine}}.",
+        "step": "Step",
+        "units": {
+            "plc": "PLC control",
+            "tailstock": "Tailstock",
+            "bobbinDecoiler": "Bobbin decoiler",
+            "wireGuide": "Wire guide",
+            "traverse": "Traverse unit",
+            "tension": "Tension control",
+            "foilCutter": "Automatic foil cutter",
+            "foilFeeder": "Foil feed",
+            "insulation": "Separate insulation decoilers",
+            "align": "Automatic edge alignment",
+            "weld": "Busbar welding unit",
+            "edgeStrip": "Edge insulation unit",
+            "burr": "Burr-flattening rollers",
+            "servoTraverse": "Servo traverse",
+            "press": "Hydraulic press",
+            "expandMandrel": "Mandrel options",
+            "highSpeed": "Winding speed",
+            "memory": "Program memory",
+            "wireBreak": "Wire-break sensor",
+            "punch": "Hole punch",
+            "centering": "Centring unit",
+            "stripFeeder": "Strip feeder",
+            "head": "Winding head",
+            "shuttle": "Shuttle",
+            "coreRollers": "Core rollers",
+            "touch": "Touch screen",
+            "servoFeed": "Servo feed",
+            "punchShear": "Punch and shear",
+            "loop": "Buffer-pit control",
+            "gradedFeed": "Graded insulation feed",
+            "stitch": "Insulation stitching unit",
+            "flatten": "Wire flattener",
+            "headstock": "Headstock",
+            "mandrel": "Mandrel",
+            "controller": "Controller unit",
+            "decoiler": "De-coiler unit",
+            "windingUnit": "Winding unit"
+        },
+        "types": {
+            "coil": "Coil winding",
+            "foil": "Foil winding",
+            "toroid": "Toroidal winding",
+            "cutting": "Sheet cutting"
+        },
+        "steps": [
+            {
+                "title": "Send your coil dimensions",
+                "text": "Tell us the coil size, conductor cross-section and your target output."
+            },
+            {
+                "title": "We identify the right machine",
+                "text": "Together we settle on the machine that fits your dimensions and any extra units you need."
+            },
+            {
+                "title": "Receive your quote",
+                "text": "Aquatic sends you the technical scope and the price quotation."
+            }
+        ],
+        "quoteTitle": "Get a quote",
+        "quoteSubmit": "Request a quote",
+        "materialsTitle": "Materials processed",
+        "relatedTitle": "Similar machines",
+        "intro": {
+            "kenarSarim": "A special machine for winding flat or profile wire, optimised for edge-wound coils for power inductors, chokes and other products using edge-wound flat wire.",
+            "masaustu": "Compact high-speed, double-spindle, side-loading benchtop machine for mass production of bobbin-wound coils, small transformers, inductors, solenoid, relay and sensor coils. At up to 8000 rpm, cycle time is very short.",
+            "ygFolyo": "Designed to wind HV transformer coils, also known as cast resin transformer coils.",
+            "toroidBobin": "Produces precisely wound coils with a user-friendly PLC controller and colour touch-screen HMI. A high-speed machine with hassle-free core loading and unloading.",
+            "toroidNuve": "Designed to wind the cores for transformer coils.",
+            "boyKesme": "Used to cut and punch holes in CRGO sheets."
+        },
+        "suitableCoils": "Suitable coils"
+    },
+    "mobile": {
+        "menu": "Menu",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "language": "Language",
+        "quote": "Get a Quote",
+        "ourServices": "Our Services",
+        "allServices": "All services",
+        "viewAll": "View all",
+        "allPhotos": "All photos ({{count}})",
+        "searchProducts": "Search products or categories",
+        "noResults": "No products match your search.",
+        "showMore": "Show more ({{count}})",
+        "backToProducts": "Back to products"
     }
 }

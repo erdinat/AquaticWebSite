@@ -4,7 +4,7 @@ import { Spin } from 'antd';
 import MainLayout from './components/Layout/MainLayout';
 import ScrollToTop from './components/ScrollToTop';
 import LangSync from './components/LangSync';
-import { SUPPORTED_LANGS, getDomainDefaultLang } from './i18n/langRouting';
+import { SUPPORTED_LANGS, getDomainDefaultLang, isTranswindSite } from './i18n/langRouting';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const CorporatePage = lazy(() => import('./pages/CorporatePage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
@@ -15,6 +15,7 @@ const BlackBoxPage = lazy(() => import('./pages/BlackBoxPage'));
 const CareersPage = lazy(() => import('./pages/CareersPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TranswindSite = lazy(() => import('./transwind/TranswindSite'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /* Loading fallback */
@@ -49,6 +50,17 @@ function App() {
     /* Which language sits at the unprefixed path depends on the serving domain
        (aquatic.com.tr -> tr, aquatic.kz -> kk) — see getDomainDefaultLang(). */
     const domainDefaultLang = getDomainDefaultLang();
+
+    if (isTranswindSite()) {
+        return (
+            <Suspense fallback={<LoadingFallback />}>
+                <ScrollToTop />
+                <LangSync />
+                <TranswindSite />
+            </Suspense>
+        );
+    }
+
     return (
         <Suspense fallback={<LoadingFallback />}>
             <ScrollToTop />

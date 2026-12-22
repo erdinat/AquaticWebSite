@@ -226,3 +226,13 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Line-art schematics (.svg) sit above the text instead of behind it —
+   their background matches the card's own --scp-color fill. */
+.scp-card:has(.scp-card-img[src$='.svg']) {
+    background-color: var(--scp-color);
+}
+.scp-card-img[src$='.svg'] {
+    height: 56%;
+    object-fit: contain;
+}

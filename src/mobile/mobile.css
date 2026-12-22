@@ -1,0 +1,1659 @@
+/* Phone layout (<768px). MainLayout sets .m-app only on phones, so nothing
+   here can reach the desktop/tablet design. The doubled class outranks the
+   lazily loaded page stylesheets. */
+.ant-layout.m-app {
+    --m-teal: #4a7c82;
+    --m-teal-dark: #3c676c;
+    --m-dark: #041f33;
+    --m-text: #171c22;
+    --m-muted: #42474e;
+    --m-on-dark-muted: #a7abb4;
+    --m-outline: #c2c7cf;
+    --m-line: #dee3eb;
+    --m-subtle: #f0f0f4;
+    --m-bar: 72px;
+    padding-top: 64px;
+    padding-bottom: calc(var(--m-bar) + env(safe-area-inset-bottom));
+    color: var(--m-text);
+    overflow-wrap: break-word;
+}
+.ant-layout.m-app .page-enter {
+    animation: none;
+}
+.ant-layout.m-app button,
+.ant-layout.m-app a,
+.ant-layout.m-app select,
+.ant-layout.m-app input {
+    -webkit-tap-highlight-color: transparent;
+}
+.ant-layout.m-app :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.ant-layout.m-app h1 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--m-text);
+    text-wrap: balance;
+}
+.ant-layout.m-app h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--m-text);
+    text-wrap: balance;
+}
+.ant-layout.m-app .m-eyebrow {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--m-teal-dark);
+}
+
+/* Buttons */
+.ant-layout.m-app .m-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    font: 600 16px/24px var(--font-primary);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 120ms;
+}
+.ant-layout.m-app .m-btn:active {
+    background: var(--m-dark);
+}
+.ant-layout.m-app .m-btn--teal {
+    border-color: var(--m-teal-dark);
+    background: var(--m-teal-dark);
+}
+.ant-layout.m-app .m-btn--outline {
+    border-color: var(--m-outline);
+    background: #fff;
+    color: var(--color-primary);
+}
+.ant-layout.m-app .m-btn--outline:active {
+    background: var(--m-subtle);
+}
+.ant-layout.m-app .m-icon-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--m-text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Header */
+.ant-layout.m-app .m-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--m-line);
+    background: #fff;
+}
+.ant-layout.m-app .m-header-logo {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin-right: auto;
+}
+.ant-layout.m-app .m-lang {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.ant-layout.m-app .m-lang .anticon {
+    margin-left: 4px;
+    font-size: 10px;
+}
+.ant-layout.m-app .m-lang select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+.ant-layout.m-app .m-lang:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Menu */
+.ant-layout.m-app .m-menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    background: var(--m-dark);
+    color: #fff;
+}
+.ant-layout.m-app .m-menu[open] {
+    display: flex;
+    flex-direction: column;
+}
+.ant-layout.m-app .m-menu :focus-visible {
+    outline-color: #fff;
+}
+.ant-layout.m-app .m-menu-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgb(255 255 255/20%);
+    background: var(--m-dark);
+}
+.ant-layout.m-app .m-menu-head img,
+.ant-layout.m-app .m-footer > img {
+    width: 135px;
+    height: 40px;
+    filter: brightness(0) invert(1);
+}
+.ant-layout.m-app .m-menu .m-icon-btn {
+    border-color: rgb(255 255 255/30%);
+    background: none;
+    color: #fff;
+}
+.ant-layout.m-app .m-menu-nav {
+    padding: 8px 16px;
+}
+.ant-layout.m-app .m-menu-nav > * + * {
+    border-top: 1px solid rgb(255 255 255/15%);
+}
+.ant-layout.m-app .m-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 600 20px/28px var(--font-display);
+    text-align: left;
+    cursor: pointer;
+}
+.ant-layout.m-app .m-menu-nav > * + .m-menu-row {
+    border-top: 1px solid rgb(255 255 255/15%);
+}
+.ant-layout.m-app .m-menu-row .anticon {
+    color: var(--m-on-dark-muted);
+    font-size: 16px;
+}
+.ant-layout.m-app .m-menu-sub {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 8px 16px;
+}
+.ant-layout.m-app .m-menu-sub a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: #cdd3da;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-menu-foot {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+    padding: 24px 16px;
+    border-top: 1px solid rgb(255 255 255/20%);
+}
+.ant-layout.m-app .m-menu-langs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+.ant-layout.m-app .m-menu-langs button {
+    min-height: 48px;
+    border: 1px solid rgb(255 255 255/30%);
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    font: 600 14px/20px var(--font-primary);
+    cursor: pointer;
+}
+.ant-layout.m-app .m-menu-langs [aria-pressed='true'] {
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-primary);
+}
+.ant-layout.m-app .m-menu-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border: 1px solid rgb(255 255 255/20%);
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Bottom bar */
+.ant-layout.m-app .m-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 16px calc(11px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--m-line);
+    background: #fff;
+}
+
+/* Footer */
+.ant-layout.m-app .m-footer {
+    padding: 32px 16px;
+    background: var(--m-dark);
+    color: #fff;
+}
+.ant-layout.m-app .m-footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    margin: 16px 0;
+}
+.ant-layout.m-app .m-footer-links > * {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 400 16px/22px var(--font-primary);
+    text-align: left;
+}
+.ant-layout.m-app .m-footer-contact {
+    display: grid;
+    padding: 8px 0;
+    border-top: 1px solid rgb(255 255 255/20%);
+}
+.ant-layout.m-app .m-footer-contact > * {
+    display: flex;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 0;
+    color: #fff;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-footer-contact .anticon {
+    margin-top: 4px;
+    color: var(--m-on-dark-muted);
+}
+.ant-layout.m-app .m-footer-contact strong {
+    display: block;
+    font-weight: 600;
+}
+.ant-layout.m-app .m-footer-copy {
+    padding-top: 16px;
+    border-top: 1px solid rgb(255 255 255/20%);
+    color: var(--m-on-dark-muted);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Cookie sheet sits on top of the bottom bar */
+.ant-layout.m-app .cookie-consent {
+    right: 16px;
+    bottom: calc(var(--m-bar) + 12px + env(safe-area-inset-bottom));
+    left: 16px;
+    width: auto;
+    max-width: none;
+    padding: 16px;
+    border-color: var(--m-outline);
+    border-radius: 6px;
+    box-shadow: none;
+}
+.ant-layout.m-app .cookie-consent-icon {
+    display: none;
+}
+.ant-layout.m-app .cookie-consent-text {
+    font-size: 14px;
+    line-height: 20px;
+}
+.ant-layout.m-app .cookie-consent-actions .ant-btn {
+    flex: 1;
+    height: 48px !important;
+    border-radius: 6px !important;
+}
+
+/* Home */
+.ant-layout.m-app .m-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 460px;
+    background: var(--m-dark);
+    color: #fff;
+}
+.ant-layout.m-app .m-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-hero::before,
+.ant-layout.m-app .m-photo-row::before,
+.ant-layout.m-app .m-tall-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(4 31 51/75%);
+}
+.ant-layout.m-app .m-hero > div {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    padding: 32px 16px 16px;
+}
+.ant-layout.m-app .m-hero h1 {
+    color: #fff;
+}
+.ant-layout.m-app .m-hero .m-eyebrow {
+    color: #fff;
+}
+.ant-layout.m-app .m-hero p {
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-hero-link {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    margin-top: -8px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.ant-layout.m-app .m-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 32px 16px;
+    scroll-margin-top: 64px;
+}
+.ant-layout.m-app .m-section + .m-section {
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .m-section--subtle {
+    background: var(--m-subtle);
+}
+.ant-layout.m-app .m-section > p {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.ant-layout.m-app .m-section-head a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: 48px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.ant-layout.m-app .m-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.ant-layout.m-app .m-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+}
+.ant-layout.m-app .m-stats dd {
+    color: var(--color-primary);
+    font: 600 24px/32px var(--font-display);
+}
+.ant-layout.m-app .m-stats dt {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-photo-row,
+.ant-layout.m-app .m-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    color: var(--m-text);
+    overflow: hidden;
+}
+.ant-layout.m-app .m-photo-row {
+    min-height: 88px;
+    margin-bottom: -8px;
+    border-color: var(--m-dark);
+    background: var(--m-dark);
+    color: #fff;
+}
+.ant-layout.m-app .m-photo-row:last-child {
+    margin-bottom: 0;
+}
+.ant-layout.m-app .m-photo-row img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-photo-row strong,
+.ant-layout.m-app .m-photo-row .anticon {
+    position: relative;
+    z-index: 2;
+}
+.ant-layout.m-app .m-row {
+    min-height: 64px;
+    margin-bottom: -8px;
+    background: #fff;
+}
+.ant-layout.m-app .m-row:last-child {
+    margin-bottom: 0;
+}
+.ant-layout.m-app .m-row:active {
+    background: var(--m-subtle);
+}
+.ant-layout.m-app .m-row strong,
+.ant-layout.m-app .m-photo-row strong {
+    flex: 1;
+    font: 600 18px/26px var(--font-display);
+}
+.ant-layout.m-app .m-row .anticon {
+    color: var(--color-primary);
+    font-size: 20px;
+}
+.ant-layout.m-app .m-photo-row .anticon {
+    font-size: 20px;
+}
+.ant-layout.m-app .m-tall-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 320px;
+    border-radius: 6px;
+    background: var(--m-dark);
+    color: #fff;
+    overflow: hidden;
+}
+.ant-layout.m-app .m-tall-card::before {
+    background: rgb(4 31 51/65%);
+}
+.ant-layout.m-app .m-tall-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-tall-card > span {
+    position: relative;
+    z-index: 2;
+    padding: 16px;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-tall-card strong,
+.ant-layout.m-app .m-blackbox strong {
+    display: block;
+    margin-bottom: 8px;
+    font: 600 24px/32px var(--font-display);
+}
+.ant-layout.m-app .m-tall-card em,
+.ant-layout.m-app .m-blackbox em {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin-top: 8px;
+    font-style: normal;
+    font-weight: 600;
+}
+.ant-layout.m-app .m-blackbox {
+    display: block;
+    border-radius: 6px;
+    background: var(--m-dark);
+    color: #fff;
+    overflow: hidden;
+}
+.ant-layout.m-app .m-blackbox img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-blackbox > span {
+    display: block;
+    padding: 16px 16px 8px;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--m-dark);
+    overflow: hidden;
+    cursor: pointer;
+}
+.ant-layout.m-app .m-video img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-video .anticon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(4 31 51/35%);
+    color: #fff;
+    font-size: 64px;
+}
+.ant-layout.m-app .m-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.ant-layout.m-app .m-gallery button {
+    aspect-ratio: 4/3;
+    padding: 0;
+    border: 1px solid var(--m-line);
+    border-radius: 6px;
+    background: var(--m-subtle);
+    overflow: hidden;
+    cursor: pointer;
+}
+.ant-layout.m-app .m-gallery button:first-child {
+    grid-column: 1/-1;
+}
+.ant-layout.m-app .m-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ant-layout.m-app .m-news {
+    list-style: none;
+}
+.ant-layout.m-app .m-news li + li {
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .m-news a {
+    display: block;
+    padding: 16px 0;
+    color: var(--m-text);
+    font: 600 18px/26px var(--font-display);
+}
+.ant-layout.m-app .m-news li:first-child a {
+    padding-top: 0;
+}
+.ant-layout.m-app .m-news small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--m-muted);
+    font: 400 14px/20px var(--font-primary);
+}
+.ant-layout.m-app .m-brands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.ant-layout.m-app .m-brands img {
+    width: 100%;
+    height: 72px;
+    padding: 8px;
+    border: 1px solid var(--m-line);
+    border-radius: 6px;
+    background: #fff;
+    object-fit: contain;
+}
+
+/* Products */
+.ant-layout.m-app .m-swipe {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    scrollbar-width: none;
+}
+.ant-layout.m-app .m-swipe > li {
+    flex: 0 0 260px;
+    scroll-snap-align: start;
+}
+.ant-layout.m-app .m-product {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+}
+.ant-layout.m-app .m-product > :first-child {
+    display: block;
+    flex: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--m-text);
+    text-align: left;
+    cursor: pointer;
+}
+.ant-layout.m-app .m-product img,
+.ant-layout.m-app .m-product-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 128px;
+    margin-bottom: 8px;
+    border: 1px solid var(--m-line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--m-teal);
+    font-size: 40px;
+    object-fit: contain;
+}
+.ant-layout.m-app .m-swipe img {
+    height: 180px;
+}
+.ant-layout.m-app .m-product h2,
+.ant-layout.m-app .m-product h3 {
+    font: 600 16px/22px var(--font-display);
+    text-wrap: wrap;
+}
+.ant-layout.m-app .m-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 32px 16px;
+}
+.ant-layout.m-app .m-page > p {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-search {
+    position: relative;
+    display: block;
+}
+.ant-layout.m-app .m-search .anticon {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: var(--m-muted);
+    font-size: 16px;
+}
+.ant-layout.m-app .m-search input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--m-text);
+    font: 400 16px/24px var(--font-primary);
+    appearance: none;
+}
+.ant-layout.m-app .m-search input::placeholder {
+    color: #686d75;
+}
+.ant-layout.m-app .m-chips {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.ant-layout.m-app .m-chips button {
+    flex: none;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--m-text);
+    font: 600 14px/20px var(--font-primary);
+    cursor: pointer;
+}
+.ant-layout.m-app .m-chips [aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+}
+.ant-layout.m-app .m-chips button:focus-visible {
+    outline-offset: -4px;
+    outline-color: currentcolor;
+}
+.ant-layout.m-app .m-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+}
+.ant-layout.m-app .m-product-grid .m-btn {
+    padding: 8px;
+    font-size: 14px;
+    line-height: 20px;
+}
+.ant-layout.m-app .m-empty {
+    padding: 24px 0;
+    color: var(--m-muted);
+}
+.ant-layout.m-app .m-page .m-note {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--m-line);
+    border-radius: 6px;
+    background: var(--m-subtle);
+    font-size: 14px;
+    line-height: 20px;
+}
+.ant-layout.m-app .m-note .anticon {
+    margin-top: 2px;
+    color: var(--color-primary);
+    font-size: 16px;
+}
+.ant-layout.m-app .m-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin: -16px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font: 600 16px/24px var(--font-primary);
+    cursor: pointer;
+}
+.ant-layout.m-app .m-product-photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4/3;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    color: var(--m-teal);
+    font-size: 72px;
+    overflow: hidden;
+}
+.ant-layout.m-app .m-product-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.ant-layout.m-app .m-product-detail .m-eyebrow {
+    margin-bottom: -8px;
+}
+.ant-layout.m-app .m-specs {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.ant-layout.m-app .m-specs tr {
+    border-bottom: 1px solid var(--m-line);
+}
+.ant-layout.m-app .m-specs tr:first-child {
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .m-specs th,
+.ant-layout.m-app .m-specs td {
+    padding: 12px 0;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    vertical-align: top;
+}
+.ant-layout.m-app .m-specs th {
+    width: 42%;
+    padding-right: 12px;
+    color: var(--m-muted);
+    font-weight: 400;
+}
+.ant-layout.m-app .m-specs td {
+    color: var(--m-text);
+    font-weight: 600;
+}
+
+/* Shared inner-page parts */
+.ant-layout.m-app .container {
+    padding: 0 16px;
+}
+.ant-layout.m-app .section {
+    padding: 32px 0;
+}
+.ant-layout.m-app .section + .section,
+.ant-layout.m-app .offices-section,
+.ant-layout.m-app .careers-form-section,
+.ant-layout.m-app .blackbox-cta-section {
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .section-label,
+.ant-layout.m-app .careers-label {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--m-teal-dark);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+}
+.ant-layout.m-app .section-label .anticon,
+.ant-layout.m-app .careers-label .anticon {
+    display: none;
+}
+.ant-layout.m-app .content-title,
+.ant-layout.m-app .section-title,
+.ant-layout.m-app .careers-title {
+    margin-bottom: 16px !important;
+    font-size: 24px !important;
+    line-height: 32px !important;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-align: left;
+}
+.ant-layout.m-app .content-text,
+.ant-layout.m-app .section-subtitle,
+.ant-layout.m-app .careers-desc {
+    margin: 0 0 16px !important;
+    color: var(--m-muted);
+    font-size: 16px !important;
+    line-height: 24px;
+    text-align: left;
+}
+.ant-layout.m-app .page-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 32px 0 0;
+    color: var(--m-text);
+}
+.ant-layout.m-app .page-hero-bg,
+.ant-layout.m-app .page-hero-scrim,
+.ant-layout.m-app .page-hero-wave,
+.ant-layout.m-app .page-hero-overlay:not([style]),
+.ant-layout.m-app .services-page .page-hero-overlay,
+.ant-layout.m-app .contact-page .page-hero-overlay {
+    display: none;
+}
+.ant-layout.m-app .page-hero-overlay {
+    position: static;
+    order: 2;
+    height: 200px;
+    margin: 24px 16px 0;
+    border-radius: 6px;
+    opacity: 1;
+}
+.ant-layout.m-app .page-hero-content {
+    text-align: left;
+}
+.ant-layout.m-app .page-hero-title {
+    margin-bottom: 8px;
+    color: var(--m-text);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 38px;
+    text-shadow: none;
+    animation: none;
+}
+.ant-layout.m-app .page-hero-subtitle {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+    animation: none;
+}
+
+/* Services: category list and category page share the photo-row look */
+.ant-layout.m-app .services-tabs-section {
+    padding: 24px 0 32px;
+}
+.ant-layout.m-app .svc-category-grid,
+.ant-layout.m-app .scp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 8px;
+    margin: 0;
+}
+.ant-layout.m-app .svc-category-card.svc-category-card,
+.ant-layout.m-app .scp-card {
+    grid-area: auto;
+    align-items: center;
+    min-height: 120px;
+    border-radius: 6px;
+    box-shadow: none;
+    opacity: 1;
+    animation: none;
+    transform: none;
+    color: #fff;
+    font-family: inherit;
+}
+.ant-layout.m-app .svc-category-card-overlay,
+.ant-layout.m-app .scp-card-overlay {
+    background: rgb(4 31 51/75%);
+}
+.ant-layout.m-app .svc-category-card-icon,
+.ant-layout.m-app .svc-category-card-desc,
+.ant-layout.m-app .scp-card-desc {
+    display: none;
+}
+.ant-layout.m-app .svc-category-card .svc-category-card-body,
+.ant-layout.m-app .scp-card-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+}
+.ant-layout.m-app .svc-category-card .svc-category-card-title,
+.ant-layout.m-app .scp-card-title {
+    flex: 1;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+}
+.ant-layout.m-app .svc-category-card .svc-category-card-btn,
+.ant-layout.m-app .scp-card .scp-card-btn {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 0;
+}
+.ant-layout.m-app .svc-category-card-btn .anticon,
+.ant-layout.m-app .scp-card-btn .anticon {
+    font-size: 20px;
+}
+.ant-layout.m-app .service-category-page {
+    min-height: 0;
+    padding: 32px 0;
+}
+.ant-layout.m-app .scp-banner {
+    display: block;
+    margin-bottom: 24px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid var(--m-line);
+    border-radius: 0;
+    box-shadow: none;
+}
+.ant-layout.m-app .scp-banner-icon,
+.ant-layout.m-app .scp-banner-cta {
+    display: none;
+}
+.ant-layout.m-app .scp-banner-title {
+    margin-bottom: 8px;
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 600;
+}
+.ant-layout.m-app .scp-banner-desc {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* Service detail */
+.ant-layout.m-app .svcd-back-link,
+.ant-layout.m-app .svcd-hero-box > .svcd-btn,
+.ant-layout.m-app .svcd-capability-box > .svcd-btn {
+    display: none;
+}
+.ant-layout.m-app .svcd-hero {
+    padding: 24px 0 32px;
+}
+.ant-layout.m-app .svcd-hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.ant-layout.m-app .svcd-hero-box {
+    display: contents;
+}
+.ant-layout.m-app .svcd-hero-box > * {
+    order: 1;
+}
+.ant-layout.m-app .svcd-hero-box > .m-eyebrow {
+    align-self: start;
+    padding: 16px 0 8px;
+    margin-top: -16px;
+}
+.ant-layout.m-app .svcd-hero-box > .svcd-brand-logo {
+    align-self: start;
+    margin-bottom: 8px;
+}
+.ant-layout.m-app .svcd-hero-title {
+    margin-bottom: 16px;
+    font-size: 30px;
+    font-weight: 600;
+}
+.ant-layout.m-app .svcd-hero-image {
+    order: 2;
+    height: auto;
+    aspect-ratio: 4/3;
+    border-radius: 6px;
+}
+.ant-layout.m-app .svcd-hero-image--photo {
+    border: 1px solid var(--m-line);
+}
+.ant-layout.m-app .svcd-hero-box > .svcd-hero-desc {
+    order: 3;
+    margin: 16px 0 0;
+    color: var(--m-muted);
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-hero ~ section {
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .svcd-materials-title,
+.ant-layout.m-app .svcd-capability-title,
+.ant-layout.m-app .svcd-related-title,
+.ant-layout.m-app .svcd-quote-title {
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: none;
+}
+.ant-layout.m-app .svcd-materials-chips {
+    display: grid;
+    gap: 0;
+    margin-bottom: 24px;
+    border-top: 1px solid var(--m-line);
+}
+.ant-layout.m-app .svcd-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--m-line);
+    border-radius: 0;
+    background: none;
+    color: var(--m-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-chip::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 13px;
+    margin: -4px 4px 0 6px;
+    border: solid var(--m-teal);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.ant-layout.m-app .svcd-materials-grid {
+    gap: 16px;
+    max-width: none;
+    text-align: left;
+}
+.ant-layout.m-app .svcd-materials-img {
+    height: auto;
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+}
+.ant-layout.m-app .svcd-materials-body {
+    color: var(--m-muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-capability-section {
+    padding: 32px 0;
+}
+.ant-layout.m-app .svcd-capability-box {
+    margin: 0 0 16px;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.ant-layout.m-app .svcd-capability-desc {
+    margin-bottom: 16px;
+    color: var(--m-muted);
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-capability-detail {
+    margin: 0;
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-capability-image {
+    height: auto;
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+}
+.ant-layout.m-app .svcd-units {
+    gap: 16px;
+    margin: 0;
+}
+.ant-layout.m-app .svcd-units li {
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    box-shadow: none;
+}
+.ant-layout.m-app .svcd-units h3 {
+    font: 600 18px/26px var(--font-display);
+}
+.ant-layout.m-app .svcd-units p {
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .svcd-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+.ant-layout.m-app .svcd-related-card {
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    min-height: 88px;
+    padding: 8px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+    transform: none;
+}
+.ant-layout.m-app .svcd-related-card img {
+    position: static;
+    flex: none;
+    width: 96px;
+    height: 72px;
+    border-radius: 4px;
+}
+.ant-layout.m-app .svcd-related-card-overlay {
+    display: none;
+}
+.ant-layout.m-app .svcd-related-card-title {
+    padding: 0 8px 0 0;
+    color: var(--m-text);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+}
+.ant-layout.m-app .svcd-quote-section {
+    scroll-margin-top: 64px;
+}
+.ant-layout.m-app .svcd-quote-wrap,
+.ant-layout.m-app .contact-form-panel,
+.ant-layout.m-app .careers-form-panel {
+    padding: 16px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: var(--m-subtle);
+    box-shadow: none;
+}
+.ant-layout.m-app .svcd-quote-intro {
+    margin-bottom: 24px;
+    text-align: left;
+}
+.ant-layout.m-app .svcd-quote-title {
+    margin-bottom: 8px;
+}
+.ant-layout.m-app .svcd-quote-subtitle {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* Forms — 16px text keeps iOS from zooming into the fields */
+.ant-layout.m-app .ant-form-item-label > label {
+    color: var(--m-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    height: auto;
+}
+.ant-layout.m-app .ant-form .ant-input,
+.ant-layout.m-app .ant-form .ant-input-affix-wrapper {
+    min-height: 48px;
+    border: 1px solid var(--m-outline) !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    color: var(--m-text);
+    font-size: 16px !important;
+}
+.ant-layout.m-app .ant-form .ant-input-affix-wrapper .ant-input {
+    min-height: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+.ant-layout.m-app .ant-form .ant-input-prefix {
+    display: none;
+}
+.ant-layout.m-app .ant-form .ant-input-status-error,
+.ant-layout.m-app .ant-form .ant-input-affix-wrapper-status-error {
+    border-color: #ba1a1a !important;
+}
+.ant-layout.m-app .ant-form-item-explain-error {
+    color: #ba1a1a;
+    font-size: 14px;
+    line-height: 20px;
+}
+.ant-layout.m-app .ant-form-item-extra {
+    color: var(--m-muted);
+    font-size: 14px;
+    line-height: 20px;
+}
+.ant-layout.m-app .ant-form .ant-upload-drag {
+    border: 1px dashed var(--m-outline) !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+}
+.ant-layout.m-app .ant-btn-primary,
+.ant-layout.m-app .svcd-btn--submit {
+    min-height: 48px;
+    border-radius: 6px !important;
+    background: var(--color-primary) !important;
+    box-shadow: none !important;
+    font-size: 16px !important;
+    letter-spacing: 0;
+    text-transform: none;
+    transform: none !important;
+}
+
+/* Contact */
+.ant-layout.m-app .contact-main-section,
+.ant-layout.m-app .offices-section,
+.ant-layout.m-app .map-section {
+    padding: 24px 0 32px;
+}
+.ant-layout.m-app .contact-main-grid {
+    display: block;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+.ant-layout.m-app .m-contact-rows {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.ant-layout.m-app .m-contact-rows > * {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 8px 16px;
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    color: var(--m-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+.ant-layout.m-app .m-contact-rows > a:active {
+    background: var(--m-subtle);
+}
+.ant-layout.m-app .m-contact-rows .anticon {
+    color: var(--color-primary);
+    font-size: 20px;
+}
+.ant-layout.m-app .m-contact-rows small {
+    display: block;
+    color: var(--m-muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+.ant-layout.m-app .m-contact-rows .m-contact-whatsapp {
+    border-color: var(--m-teal-dark);
+    background: var(--m-teal-dark);
+    color: #fff;
+}
+.ant-layout.m-app .m-contact-whatsapp .anticon {
+    color: #fff;
+}
+.ant-layout.m-app .contact-form-panel {
+    scroll-margin-top: 80px;
+}
+.ant-layout.m-app .contact-form-panel h2 {
+    margin-bottom: 16px;
+}
+.ant-layout.m-app .offices-header {
+    margin-bottom: 8px;
+}
+.ant-layout.m-app .office-card {
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    box-shadow: none;
+    transform: none;
+}
+.ant-layout.m-app .office-card-top {
+    padding: 16px 16px 4px;
+    border: 0;
+}
+.ant-layout.m-app .office-icon-wrap {
+    display: none;
+}
+.ant-layout.m-app .office-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+}
+.ant-layout.m-app .office-details {
+    padding: 0 16px 16px;
+}
+.ant-layout.m-app .office-detail {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .office-detail-icon {
+    display: none;
+}
+.ant-layout.m-app .map-section {
+    padding-top: 0;
+}
+.ant-layout.m-app .map-wrapper {
+    border-radius: 6px;
+    box-shadow: none;
+}
+.ant-layout.m-app .map-wrapper iframe {
+    height: 280px;
+    filter: none;
+}
+
+/* Corporate, black box, careers, privacy */
+.ant-layout.m-app .premium-vm-card,
+.ant-layout.m-app .premium-value-card,
+.ant-layout.m-app .benefit-card,
+.ant-layout.m-app .bank-card-premium,
+.ant-layout.m-app .spec-highlight-card,
+.ant-layout.m-app .specs-table-wrapper,
+.ant-layout.m-app .premium-timeline-card {
+    border: 1px solid var(--m-outline);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+    transform: none;
+    backdrop-filter: none;
+}
+.ant-layout.m-app .premium-vm-card,
+.ant-layout.m-app .premium-value-card,
+.ant-layout.m-app .benefit-card {
+    padding: 16px;
+    text-align: left;
+}
+.ant-layout.m-app .vm-icon-wrapper,
+.ant-layout.m-app .value-icon-floating,
+.ant-layout.m-app .benefit-icon-wrap,
+.ant-layout.m-app .benefit-num {
+    display: none;
+}
+.ant-layout.m-app .vm-premium-title,
+.ant-layout.m-app .value-premium-title,
+.ant-layout.m-app .benefit-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+}
+.ant-layout.m-app .vm-premium-text,
+.ant-layout.m-app .value-premium-desc,
+.ant-layout.m-app .benefit-desc {
+    color: var(--m-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .bank-card-header {
+    background: var(--color-primary) !important;
+}
+.ant-layout.m-app .faq-collapse .ant-collapse-item {
+    border: 1px solid var(--m-outline) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+.ant-layout.m-app .faq-collapse .ant-collapse-header {
+    align-items: center !important;
+    min-height: 56px;
+    padding: 12px 16px !important;
+}
+.ant-layout.m-app .faq-collapse .ant-collapse-content-box {
+    padding: 16px !important;
+}
+.ant-layout.m-app .faq-answer {
+    padding-left: 0;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .blackbox-badge,
+.ant-layout.m-app .blackbox-visual {
+    display: none;
+}
+.ant-layout.m-app .blackbox-cta-section {
+    padding: 32px 0;
+}
+.ant-layout.m-app .blackbox-cta-section .cta-title {
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+}
+.ant-layout.m-app .careers-benefits-section,
+.ant-layout.m-app .careers-form-section {
+    padding: 32px 0;
+}
+.ant-layout.m-app .careers-section-header {
+    margin-bottom: 16px;
+    text-align: left;
+}
+.ant-layout.m-app .careers-form-grid {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+.ant-layout.m-app .careers-sidebar {
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 6px;
+    background: var(--m-dark);
+}
+.ant-layout.m-app .careers-sidebar::before,
+.ant-layout.m-app .careers-sidebar::after,
+.ant-layout.m-app .careers-sidebar-label {
+    display: none;
+}
+.ant-layout.m-app .careers-sidebar-heading {
+    color: #fff;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+}
+.ant-layout.m-app .privacy-policy-updated {
+    margin-bottom: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ant-layout.m-app .m-menu[open] {
+        animation: fadeIn 120ms ease;
+    }
+}
+.ant-layout.m-app .svcd-hero-box > .m-eyebrow {
+    text-transform: none;
+}
+.ant-layout.m-app .careers-label {
+    display: none;
+}
+.ant-layout.m-app .svcd-materials-chips {
+    justify-content: stretch;
+}
+.ant-layout.m-app .m-product > :first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.ant-layout.m-app .page-hero-content {
+    width: 100%;
+}
+.ant-layout.m-app .section-subtitle {
+    max-width: none;
+    padding: 0;
+}
+.ant-layout.m-app .blackbox-cta-section .cta-title {
+    color: #fff !important;
+    text-align: center;
+}
+.ant-layout.m-app .specs-table .ant-table-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--m-line);
+}
+.ant-layout.m-app .specs-table .ant-table-row:last-child {
+    border-bottom: 0;
+}
+.ant-layout.m-app .specs-table .ant-table-cell {
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 16px;
+    line-height: 24px;
+}
+.ant-layout.m-app .specs-table .ant-table-cell:first-child {
+    display: none;
+}
+.ant-layout.m-app .specs-table .ant-table-cell:last-child {
+    grid-column: 1/-1;
+    color: var(--m-muted);
+}
+.ant-layout.m-app .careers-steps {
+    display: grid;
+    gap: 8px;
+}
+.ant-layout.m-app .careers-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+}
+.ant-layout.m-app .careers-step-circle {
+    position: static;
+    flex: none;
+}
+.ant-layout.m-app .careers-step-line,
+.ant-layout.m-app .careers-step-icon {
+    display: none;
+}
+.ant-layout.m-app .m-menu {
+    scrollbar-width: none;
+}
+.ant-layout.m-app .section-label,
+.ant-layout.m-app .value-premium-title {
+    text-align: left;
+}
+.ant-layout.m-app .careers-steps-title {
+    margin-bottom: 0;
+    color: rgb(255 255 255 / 75%);
+    font-size: 12px;
+}
+/* Two rows use gutters wider than the page margin; their columns stack here */
+.ant-layout.m-app :is(.ant-row-middle, .ant-row-top) {
+    margin-inline: 0 !important;
+}
+.ant-layout.m-app :is(.ant-row-middle, .ant-row-top) > .ant-col {
+    padding-inline: 0 !important;
+}
+.ant-layout.m-app .m-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ant-layout.m-app .m-stats dt {
+    hyphens: auto;
+}
+.ant-layout.m-app .bank-copy-btn {
+    width: 48px;
+    height: 48px;
+}

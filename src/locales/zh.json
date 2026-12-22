@@ -274,9 +274,9 @@
                     "detail": "为变压器生产设施所用的专用生产设备提供设计、制造与维护服务。结合行业技术要求，开发能够提升工艺效率的机械解决方案。"
                 },
                 "bobinSarimMakinalari": {
-                    "title": "绕线机及维修服务",
-                    "desc": "绕线机的制造及维保服务。",
-                    "detail": "为电机与变压器生产所用绕线机提供设计、制造、安装，以及现有设备的定期维护与维修服务。提供保障绕线精度与设备性能的技术支持。"
+                    "title": "绕线机维护与维修",
+                    "desc": "为现有绕线机提供定期维护与维修服务。",
+                    "detail": "为电机与变压器生产所用的现有绕线机提供定期维护与维修，并提供保障绕线精度与设备性能的技术支持。"
                 },
                 "bobinSarimManderelleri": {
                     "title": "绕线芯轴",
@@ -313,6 +313,62 @@
                     "title": "电子与自动化",
                     "desc": "工业自动化及控制系统集成。",
                     "detail": "为生产线、船舶系统及工业设施设计并部署自动化基础设施（PLC、SCADA、传感器集成、控制柜）。结合电子设计与自动化能力，提供全流程智能系统解决方案。"
+                }
+            }
+        },
+        "bobinSarim": {
+            "title": "Transwind 绕线机",
+            "desc": "由 Transwind 制造的线圈、箔材及环形绕线机，以及铁芯硅钢片横剪线。",
+            "items": {
+                "agBobin": {
+                    "title": "低压线圈绕线机",
+                    "desc": "使用大截面导体绕制变压器低压线圈的卧式设备。",
+                    "detail": "低压绕组匝数少、导体截面大，因此设备以大扭矩驱动和可安全承载重型线圈的机架为核心进行设计。"
+                },
+                "ygBobin": {
+                    "title": "高压线圈绕线机",
+                    "desc": "将细导线整齐分层绕制成高压线圈的设备。",
+                    "detail": "高压绕组由大量细线匝组成。导线器与芯轴同步移动并保持张力恒定，可使各层紧密排列。"
+                },
+                "agFolyo": {
+                    "title": "低压箔绕机",
+                    "desc": "以宽幅金属箔和绝缘材料代替导线绕制低压线圈的设备。",
+                    "detail": "箔绕时，每一匝都是覆盖整个线圈高度的导体箔。箔材与绝缘材料同步送入，边缘对齐直接决定线圈质量。"
+                },
+                "ygFolyo": {
+                    "title": "高压箔绕机",
+                    "desc": "以窄箔线饼组绕制高压线圈的设备。",
+                    "detail": "线圈由同一轴线上并排的箔式线饼组成。对齐且张力一致的绕制有助于电压沿线圈均匀分布。"
+                },
+                "kenarSarim": {
+                    "title": "立绕机",
+                    "desc": "将扁导体沿窄边弯曲，形成单层线圈的设备。",
+                    "detail": "立绕时，扁导体沿窄边而非宽面弯曲。所形成的单层线圈结构紧凑，更易散热。"
+                },
+                "masaustu": {
+                    "title": "台式绕线机",
+                    "desc": "适用于小型线圈、样品和小批量生产的紧凑型绕线机。",
+                    "detail": "设备占地小，适合车间、实验室和维修部门绕制小型变压器、继电器和传感器线圈。"
+                },
+                "toroidNuve": {
+                    "title": "环形铁芯卷绕机",
+                    "desc": "将硅钢带卷绕成环形，用于生产环形铁芯的设备。",
+                    "detail": "环形铁芯由薄磁性钢带紧密卷绕而成。层间无间隙对铁芯的磁性能十分重要。"
+                },
+                "toroidBobin": {
+                    "title": "环形线圈绕线机",
+                    "desc": "利用梭环将导线绕在环形铁芯上的设备。",
+                    "detail": "对于闭合环形铁芯，导线每匝都必须穿过中心孔。梭环完成穿绕的同时铁芯缓慢旋转，使线匝均匀分布。"
+                },
+                "boyKesme": {
+                    "title": "横剪线",
+                    "desc": "将变压器铁芯用硅钢卷开卷，并按所需长度和角度剪切的生产线。",
+                    "detail": "生产线依次完成开卷、矫平、定长送料、剪切和堆垛。剪切精度和毛刺大小影响铁芯接缝质量。"
+                },
+                "kademeliYg": {
+                    "title": "分级层绝缘高压绕线机",
+                    "desc": "用于层间绝缘分级变化的高压线圈的绕线机。",
+                    "detail": "层间电压在整个线圈中并不相同。分级绝缘按需改变绝缘厚度，可减少多余材料和线圈体积。"
                 }
             }
         },
@@ -521,12 +577,12 @@
             },
             "bobin-sarim-makinalari": {
                 "materials": [
-                    "结构钢底座",
-                    "精密驱动电机",
-                    "控制电子元件"
+                    "驱动电机",
+                    "控制电子元件",
+                    "机械部件"
                 ],
-                "materialsBody": "绕线机采用保障绕线精度的精密驱动系统及耐用结构材料。",
-                "capabilityBody": "为电机与变压器生产所用绕线机提供设计、制造、安装及维保服务。"
+                "materialsBody": "维护与维修涵盖影响绕线精度的驱动系统、控制电子元件和机械部件。",
+                "capabilityBody": "为电机与变压器生产所用绕线机提供维护与维修服务。"
             },
             "bobin-sarim-manderelleri": {
                 "materials": [
@@ -577,6 +633,85 @@
                 ],
                 "materialsBody": "自动化基础设施根据应用控制需求选择PLC、SCADA硬件及工业传感器。",
                 "capabilityBody": "为生产线、船舶系统及工业设施设计并部署自动化基础设施，融合电子设计与自动化能力。"
+            },
+            "ag-bobin-sarim-makinesi": {
+                "materials": [
+                    "扁铜导体",
+                    "扁铝导体",
+                    "绝缘纸"
+                ],
+                "materialsBody": "可使用单根或多根并联扁导体绕制。导体类型和截面在设备设计阶段根据线圈确定。"
+            },
+            "yg-bobin-sarim-makinesi": {
+                "materials": [
+                    "漆包铜线",
+                    "漆包铝线",
+                    "层间绝缘纸"
+                ],
+                "materialsBody": "绕制细漆包线时不得损伤漆膜。走线路径和张力装置根据所用线径范围选择。"
+            },
+            "ag-folyo-sarim-makinesi": {
+                "materials": [
+                    "铜箔",
+                    "铝箔",
+                    "绝缘薄膜与绝缘纸"
+                ],
+                "materialsBody": "箔材和绝缘材料由独立放卷装置送入，其数量和宽度根据所用卷料规划。"
+            },
+            "yg-folyo-sarim-makinesi": {
+                "materials": [
+                    "窄幅铝箔",
+                    "窄幅铜箔",
+                    "绝缘薄膜"
+                ],
+                "materialsBody": "窄箔带与其间的绝缘薄膜一同绕制。箔带宽度和线饼数量取决于线圈设计。"
+            },
+            "kenar-sarim-makinesi": {
+                "materials": [
+                    "扁铜导体",
+                    "扁铝导体",
+                    "漆包扁线"
+                ],
+                "materialsBody": "需同时考虑截面宽厚比与弯曲半径，避免导体弯曲时起皱或变薄。"
+            },
+            "masaustu-bobin-sarim-makinesi": {
+                "materials": [
+                    "细漆包线",
+                    "塑料骨架",
+                    "绝缘胶带"
+                ],
+                "materialsBody": "采用适配小线径漆包线和不同骨架形状的夹具。"
+            },
+            "toroid-nuve-sarim-makinesi": {
+                "materials": [
+                    "硅钢带",
+                    "非晶带材",
+                    "纳米晶带材"
+                ],
+                "materialsBody": "磁性带材对机械应力敏感，带材路径和张力的设定应有助于保持材料性能。"
+            },
+            "toroid-bobin-sarim-makinesi": {
+                "materials": [
+                    "漆包铜线",
+                    "绝缘胶带",
+                    "环形铁芯"
+                ],
+                "materialsBody": "梭环尺寸根据铁芯内径和导线截面选择。同一原理也可用于包绕绝缘带。"
+            },
+            "boy-kesme-hatti": {
+                "materials": [
+                    "取向硅钢片",
+                    "无取向硅钢片"
+                ],
+                "materialsBody": "卷料宽度、板材厚度和剪切形状决定生产线布局。"
+            },
+            "kademeli-izolasyonlu-yg-sarim": {
+                "materials": [
+                    "漆包线",
+                    "绝缘纸",
+                    "绝缘薄膜"
+                ],
+                "materialsBody": "导线与绝缘材料的送料协调运行，绝缘分级方案取自线圈设计。"
             }
         },
         "serviceDetail": {
@@ -597,7 +732,9 @@
             "formSubmitting": "提交中…",
             "formSuccess": "您的请求已收到，我们会尽快与您联系。",
             "formError": "发生错误，请重试或直接给我们发送电子邮件。",
-            "backToServices": "返回服务列表"
+            "backToServices": "返回服务列表",
+            "maintenanceScopeTitle": "维护范围",
+            "maintenanceTitle": "维护与维修服务"
         },
         "kzOverrides": {
             "boruDonatim": {
@@ -1108,5 +1245,179 @@
         "title": "从土耳其到哈萨克斯坦",
         "subtitle": "介绍我们经验与技术桥梁的短片。",
         "playLabel": "播放视频"
+    },
+    "transwind": {
+        "region": "哈萨克斯坦",
+        "language": "语言",
+        "getQuote": "获取报价",
+        "machine": "设备",
+        "seeMachines": "查看设备",
+        "machinesTitle": "设备",
+        "allMachines": "全部设备",
+        "heroTitle": "变压器生产用绕线设备",
+        "heroText": "线圈、箔材及环形绕线机，以及铁芯硅钢片剪切线。",
+        "quoteText": "请告诉我们线圈尺寸和导体类型，我们将为您推荐合适的设备。",
+        "operator": "本网站由 Aquatic 运营。Transwind 名称和品牌归 Transwind Technologies Private Limited 所有。",
+        "features": {
+            "hmi": "PLC控制系统，可存储数百个绕线程序；所有动作也可由操作员手动控制。",
+            "headstock": "由绕制线圈的芯轴、控制工艺的人机界面和支撑绕线单元的尾座组成。",
+            "tailAlign": "确保芯轴精确对中。",
+            "tailUnload": "便于卸下绕好的线圈，同时确保芯轴精确对中。",
+            "tailSwivel": "保持芯轴对中；配备气缸驱动的回转尾座。",
+            "tailFace": "保持芯轴对中；带花盘、可水平移动的重型尾座便于线圈装卸。",
+            "tailBench": "重型回转尾座便于线圈装卸并保持芯轴对中，水平移动为手动。",
+            "bobbinRack": "用于装载原料。落地式卧式线轴架可按需配置线轴数量，每个线轴配有气动盘式制动张力轴。",
+            "bobbinRail": "用于装载原料。线轴数量可定制，导向系统沿导轨自由左右移动。",
+            "mandrelExpand": "线圈绕制部位。可选圆形胀缩芯轴（最大直径300毫米）或长圆/椭圆芯轴。",
+            "mandrelEdge": "线圈绕制单元，按指定设计进行立绕。",
+            "wireGuide": "将导线从放线架引导至绕线单元，导轮适用于不同导体。",
+            "traverse": "在整个绕线过程中控制导体移动。",
+            "traverseTension": "控制导体在绕线过程中的移动，闭环转矩控制保持张力稳定。",
+            "traverseServo": "根据人机界面输入的导体厚度运行，由与尾座移动同步的交流伺服电机驱动。",
+            "press": "绕线时夹紧导体，固定在排线单元上，由PLC自动控制。",
+            "foilCutter": "由移动辊支撑的横切剪刀在不拉伸铜箔的情况下裁切，并根据母排在线圈上的位置于预设点自动完成。",
+            "foilFeeder": "在初始穿箔及周期末裁切后将铜箔从放卷机送至芯轴，为带气动压辊的电动单元。",
+            "insulationShaft": "用于装载绝缘材料。铜箔架下方可装一至两个放卷机，气胀轴带张力制动，纸张张力自动调节。",
+            "insulationMulti": "用于装载绝缘材料。放卷机数量可定制，手动上料，配电动张力单元。",
+            "align": "自动对齐系统使铜箔与上一匝保持一致；闭环运行，检测到0.5毫米偏差即刻纠正。",
+            "weld": "将母排焊接到铜箔端部：两者由气缸夹紧在焊接工装上，按设定速度自动起焊。",
+            "decoilerHydraulic": "液压胀缩式原料放卷机，由闭环异步减速电机驱动，配合主绕线电机实现最大线张力。",
+            "decoilerTension": "用于装载原料，闭环转矩张力控制使整个过程张力稳定。",
+            "edgeStrip": "为线圈端部绝缘供给纸条。每侧三根纸轴，带导向与手动张紧，由丝杆按线圈宽度调节，左右独立。",
+            "windingUnit": "线圈绕制单元，由交流异步电机和平行轴减速机驱动。",
+            "burr": "通过可横向调节的斜置辊压平铜箔边缘，减少毛刺损伤绝缘导致的变压器故障。",
+            "benchController": "机顶紧凑型单片机控制器，499组程序存储、日产量计数及断电保护。",
+            "benchHead": "由0.25马力180V直流永磁电机经皮带驱动。程序结束时电磁制动停机，配减震胶垫和步进电机排线机构。",
+            "benchGuide": "送线时导向并提供合适张力，断线时张力臂上的微动开关使机器停止。",
+            "stripFeeder": "将带材送至绕制单元。",
+            "punch": "在硅钢带起始端冲孔，便于绕制初期夹持。",
+            "centering": "在整个绕制过程中保持硅钢带对中。",
+            "head": "绕线核心部件，按客户产品设计：铁氧体磁芯用滑块皮带机头，硅钢磁芯用皮带齿轮机头。",
+            "shuttle": "装载导线的储线环，按磁芯尺寸和绕制匝数定制。",
+            "coreRollers": "夹持磁芯并按预设节距旋转；铝芯包覆PU，夹持牢固方便。",
+            "touch": "基于PLC的控制系统，配4英寸彩色触摸屏。",
+            "servoFeed": "精密编码器、交流伺服系统与PLC确保极高的送料长度精度。",
+            "punchShear": "可在所有叠片上冲一个或多个孔，孔距可编程；剪切单元裁切板材。",
+            "loop": "通过测量缓冲坑内料环高度控制送料。",
+            "gradedFeed": "供给绝缘纸，分级层绝缘的纸条数量可定制；首个线圈设定的长度会自动用于后续线圈。",
+            "stitch": "将绝缘纸缝合到绕好线圈的端部。",
+            "flatten": "绕线前将原料导体压扁并校直。"
+        },
+        "supply": {
+            "title": "制造商：Transwind",
+            "body": "本设备由 Transwind 制造。Aquatic 负责接收您的咨询、确认线圈尺寸与需求，并处理报价。",
+            "materialsTitle": "加工材料",
+            "relatedTitle": "其他 Transwind 设备"
+        },
+        "menu": "打开菜单",
+        "closeMenu": "关闭菜单",
+        "howTitle": "合作流程",
+        "finderTitle": "您需要哪种设备？",
+        "namePlaceholder": "您的姓名",
+        "machinePlaceholder": "请选择设备",
+        "messagePlaceholder": "请填写线圈尺寸、导体类型或项目说明",
+        "componentsTitle": "设备主要部件",
+        "componentsText": "配置因设备而异，具体内容请见各设备页面。",
+        "overview": "概览",
+        "sectionFeatures": "特点",
+        "materials": "材料",
+        "quoteNav": "报价",
+        "unitCol": "部件",
+        "scopeCol": "配置与功能",
+        "equipmentTitle": "设备配置",
+        "breadcrumb": "页面路径",
+        "sections": "页面栏目",
+        "whatsapp": "WhatsApp",
+        "whatsappLong": "通过 WhatsApp 联系",
+        "whatsappMessage": "您好，我想了解 Transwind 绕线设备。",
+        "whatsappMachine": "您好，我想了解{{machine}}。",
+        "step": "步骤",
+        "units": {
+            "plc": "PLC 控制",
+            "tailstock": "尾座",
+            "bobbinDecoiler": "线盘放线架",
+            "wireGuide": "导线装置",
+            "traverse": "排线装置",
+            "tension": "张力控制",
+            "foilCutter": "自动箔材切刀",
+            "foilFeeder": "箔材送料",
+            "insulation": "独立绝缘放卷",
+            "align": "自动边缘对齐",
+            "weld": "铜排焊接装置",
+            "edgeStrip": "端部绝缘装置",
+            "burr": "去毛刺压辊",
+            "servoTraverse": "伺服排线",
+            "press": "液压夹持",
+            "expandMandrel": "芯轴选项",
+            "highSpeed": "绕线速度",
+            "memory": "程序存储",
+            "wireBreak": "断线传感器",
+            "punch": "冲孔装置",
+            "centering": "对中装置",
+            "stripFeeder": "带材送料",
+            "head": "绕线头",
+            "shuttle": "梭环",
+            "coreRollers": "铁芯滚轮",
+            "touch": "触摸屏",
+            "servoFeed": "伺服送料",
+            "punchShear": "冲孔与剪切",
+            "loop": "缓冲坑控制",
+            "gradedFeed": "分级绝缘送料",
+            "stitch": "绝缘缝合装置",
+            "flatten": "导体压平装置",
+            "headstock": "主轴箱",
+            "mandrel": "芯轴",
+            "controller": "控制器",
+            "decoiler": "放卷机",
+            "windingUnit": "绕线单元"
+        },
+        "types": {
+            "coil": "线圈绕制",
+            "foil": "箔材绕制",
+            "toroid": "环形绕制",
+            "cutting": "硅钢片剪切"
+        },
+        "steps": [
+            {
+                "title": "发送线圈尺寸",
+                "text": "请告知线圈尺寸、导体截面和目标产量。"
+            },
+            {
+                "title": "确定合适的设备",
+                "text": "我们与您一起确认符合尺寸的设备及所需附加装置。"
+            },
+            {
+                "title": "获取报价",
+                "text": "Aquatic 将向您发送技术配置和报价。"
+            }
+        ],
+        "quoteTitle": "获取报价",
+        "quoteSubmit": "提交询价",
+        "materialsTitle": "加工材料",
+        "relatedTitle": "类似设备",
+        "intro": {
+            "kenarSarim": "用于绕制扁线或异型线的专用设备，适用于功率电感、扼流圈等扁线立绕产品。",
+            "masaustu": "紧凑型高速双轴侧装台式绕线机，用于骨架线圈、小型变压器、电感、电磁阀、继电器和传感器线圈的批量生产，转速可达8000转/分，节拍极短。",
+            "ygFolyo": "用于绕制高压变压器线圈（又称树脂浇注式变压器）。",
+            "toroidBobin": "绕制精密，配易用的PLC控制器和彩色触摸屏，速度高，磁芯装卸方便。",
+            "toroidNuve": "用于绕制变压器线圈的铁芯。",
+            "boyKesme": "用于硅钢片的剪切和冲孔。"
+        },
+        "suitableCoils": "适用线圈"
+    },
+    "mobile": {
+        "menu": "菜单",
+        "openMenu": "打开菜单",
+        "closeMenu": "关闭菜单",
+        "language": "语言",
+        "quote": "获取报价",
+        "ourServices": "我们的服务",
+        "allServices": "全部服务",
+        "viewAll": "查看全部",
+        "allPhotos": "全部照片（{{count}}）",
+        "searchProducts": "搜索产品或类别",
+        "noResults": "没有找到符合条件的产品。",
+        "showMore": "显示更多（{{count}}）",
+        "backToProducts": "返回产品列表"
     }
 }

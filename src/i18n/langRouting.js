@@ -43,6 +43,19 @@ export function isKzDomain() {
     return new URLSearchParams(window.location.search).get('kz') === '1';
 }
 
+/** True when the page is served from the Transwind Kazakhstan domain — App.jsx
+ * then renders the standalone src/transwind site instead of the Aquatic one.
+ * Dev only: open http://localhost:3000/?tw=1 to preview (sticks for the tab,
+ * ?tw=0 turns it off). Never previewable on the live Aquatic domains. */
+export function isTranswindSite() {
+    if (typeof window === 'undefined') return false;
+    if (/(^|\.)transwind(\.com)?\.kz$/.test(window.location.hostname)) return true;
+    if (!import.meta.env.DEV) return false;
+    const flag = new URLSearchParams(window.location.search).get('tw');
+    if (flag !== null) sessionStorage.setItem('tw-preview', flag);
+    return sessionStorage.getItem('tw-preview') === '1';
+}
+
 /** Split a pathname into { lang, barePath }. barePath never carries a lang prefix. */
 export function splitLangFromPath(pathname) {
     const domainDefault = getDomainDefaultLang();

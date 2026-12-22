@@ -274,9 +274,9 @@
                     "detail": "Transformatör üretim tesislerinde kullanılan özel amaçlı üretim ekipmanlarının tasarımı, imalatı ve bakımı sağlanır. Süreç verimliliğini artıracak mekanik çözümler, sektörün teknik gereksinimleri göz önünde bulundurularak geliştirilir."
                 },
                 "bobinSarimMakinalari": {
-                    "title": "Bobin Sarım Makinaları ve Onarım Hizmetleri",
-                    "desc": "Bobin sarım makinelerinin imalatı ve bakım-onarımı.",
-                    "detail": "Elektrik motoru ve trafo üretiminde kullanılan bobin sarım makinelerinin tasarımı, imalatı, kurulumu ile mevcut makinelerin periyodik bakım ve onarım hizmetleri sunulur. Sarım hassasiyeti ve makine performansını korumaya yönelik teknik destek sağlanır."
+                    "title": "Bobin Sarım Makinaları Bakım ve Onarımı",
+                    "desc": "Mevcut bobin sarım makineleri için periyodik bakım ve onarım hizmeti.",
+                    "detail": "Elektrik motoru ve trafo üretiminde kullanılan mevcut bobin sarım makinelerinin periyodik bakımı ve onarımı yapılır. Sarım hassasiyetini ve makine performansını korumaya yönelik teknik destek sağlanır."
                 },
                 "bobinSarimManderelleri": {
                     "title": "Bobin Sarım Manderelleri",
@@ -313,6 +313,62 @@
                     "title": "Elektronik ve Otomasyon",
                     "desc": "Endüstriyel otomasyon ve kontrol sistemleri entegrasyonu.",
                     "detail": "Üretim hatları, gemi sistemleri ve endüstriyel tesisler için otomasyon altyapısı (PLC, SCADA, sensör entegrasyonu, kontrol panoları) tasarlanır ve devreye alınır. Elektronik tasarım ve otomasyon yetkinlikleri birleştirilerek uçtan uca akıllı sistem çözümleri sunulur."
+                }
+            }
+        },
+        "bobinSarim": {
+            "title": "Transwind Sarım Makineleri",
+            "desc": "Transwind üretimi bobin, folyo ve toroid sarım makineleri ile nüve sacı boy kesme hatları.",
+            "items": {
+                "agBobin": {
+                    "title": "AG Bobin Sarım Makinesi",
+                    "desc": "Trafoların alçak gerilim bobinlerini kalın kesitli iletkenle saran yatay eksenli makine.",
+                    "detail": "Alçak gerilim sargısında sarım sayısı az, iletken kesiti büyüktür. Bu nedenle makine, yüksek torklu tahrik ve ağır bobini güvenle taşıyan bir gövde etrafında tasarlanır."
+                },
+                "ygBobin": {
+                    "title": "YG Bobin Sarım Makinesi",
+                    "desc": "Yüksek gerilim bobinlerinde ince iletkeni düzgün katmanlar hâlinde saran makine.",
+                    "detail": "Yüksek gerilim sargısı çok sayıda ince sarımdan oluşur. Tel kılavuzunun mandrelle eşzamanlı ilerlemesi ve gerginliğin sabit kalması, katmanların boşluksuz dizilmesini sağlar."
+                },
+                "agFolyo": {
+                    "title": "AG Folyo Sarım Makinesi",
+                    "desc": "Alçak gerilim bobinlerini tel yerine geniş metal folyo ve izolasyonla saran makine.",
+                    "detail": "Folyo sarımda her tur, bobin yüksekliğinin tamamını kaplayan tek bir iletken levhadır. Folyo ile izolasyon aynı anda beslenir; kenar hizası bobinin kalitesini doğrudan belirler."
+                },
+                "ygFolyo": {
+                    "title": "YG Folyo Sarım Makinesi",
+                    "desc": "Yüksek gerilim bobinlerini dar folyo şeritlerden oluşan disk gruplarıyla saran makine.",
+                    "detail": "Bobin, aynı eksen üzerinde yan yana dizilen folyo disklerden oluşur. Disklerin eşit gerginlikte ve hizalı sarılması, gerilimin bobin boyunca dengeli dağılmasına yardımcı olur."
+                },
+                "kenarSarim": {
+                    "title": "Kenar Sarım Makinesi",
+                    "desc": "Yassı iletkeni dar kenarı üzerinde bükerek tek katmanlı bobin oluşturan makine.",
+                    "detail": "Kenar sarımda yassı iletken, geniş yüzeyi üzerine değil dar kenarı üzerine bükülür. Ortaya çıkan tek katmanlı bobin az yer kaplar ve ısısını dışarıya daha kolay verir."
+                },
+                "masaustu": {
+                    "title": "Masaüstü Bobin Sarım Makinesi",
+                    "desc": "Küçük bobinler, prototipler ve düşük adetli üretim için kompakt sarım makinesi.",
+                    "detail": "Az yer kaplayan bu makine; atölye, laboratuvar ve onarım birimlerinde küçük trafo, röle ve sensör bobinlerinin sarımı için uygundur."
+                },
+                "toroidNuve": {
+                    "title": "Toroid Nüve Sarım Makinesi",
+                    "desc": "Silisli çelik şeridi halka biçiminde sararak toroid nüve üreten makine.",
+                    "detail": "Toroid nüve, ince manyetik çelik şeridin kendi üzerine sıkıca sarılmasıyla oluşur. Katmanlar arasında boşluk kalmaması, nüvenin manyetik verimi için önemlidir."
+                },
+                "toroidBobin": {
+                    "title": "Toroid Bobin Sarım Makinesi",
+                    "desc": "Halka biçimli nüvenin çevresine iletkeni mekikle saran makine.",
+                    "detail": "Kapalı halka nüvede iletken, her turda nüvenin ortasındaki delikten geçmelidir. Mekik halkası bu geçişi yaparken nüve de yavaşça döner ve sarımlar çevreye eşit dağılır."
+                },
+                "boyKesme": {
+                    "title": "Boy Kesme Hattı",
+                    "desc": "Trafo nüvesinde kullanılan silisli sacı rulodan açıp istenen boy ve açıda kesen hat.",
+                    "detail": "Hat; rulo açma, doğrultma, ölçülü sürme, kesme ve istifleme adımlarını art arda yürütür. Kesim ölçüsü ve çapak miktarı, nüvenin birleşim kalitesini etkiler."
+                },
+                "kademeliYg": {
+                    "title": "Kademeli İzolasyonlu YG Bobin Sarım Makinesi",
+                    "desc": "Katman izolasyonu kademeli değişen yüksek gerilim bobinleri için sarım makinesi.",
+                    "detail": "Katmanlar arasındaki gerilim farkı bobin boyunca aynı değildir. Kademeli izolasyonda yalıtım kalınlığı ihtiyaca göre değiştirilir; böylece gereksiz malzeme kullanımı ve bobin hacmi azaltılabilir."
                 }
             }
         },
@@ -521,12 +577,12 @@
             },
             "bobin-sarim-makinalari": {
                 "materials": [
-                    "Yapısal Çelik Şase",
-                    "Hassas Tahrik Motorları",
-                    "Kontrol Elektroniği"
+                    "Tahrik Motorları",
+                    "Kontrol Elektroniği",
+                    "Mekanik Aksam"
                 ],
-                "materialsBody": "Bobin sarım makinelerinde sarım hassasiyetini koruyan hassas tahrik sistemleri ve dayanıklı yapısal malzemeler kullanılır.",
-                "capabilityBody": "Elektrik motoru ve trafo üretiminde kullanılan bobin sarım makinelerinin tasarım, imalat, kurulum ve bakım-onarım hizmetlerini sunuyoruz."
+                "materialsBody": "Bakım ve onarımda sarım hassasiyetini etkileyen tahrik sistemi, kontrol elektroniği ve mekanik aksam birlikte ele alınır.",
+                "capabilityBody": "Elektrik motoru ve trafo üretiminde kullanılan bobin sarım makineleri için bakım ve onarım hizmeti sunuyoruz."
             },
             "bobin-sarim-manderelleri": {
                 "materials": [
@@ -577,6 +633,85 @@
                 ],
                 "materialsBody": "Otomasyon altyapısında PLC, SCADA donanımı ve endüstriyel sensörler, uygulamanın kontrol gereksinimlerine göre seçilir.",
                 "capabilityBody": "Üretim hatları, gemi sistemleri ve endüstriyel tesisler için otomasyon altyapısını tasarlayıp devreye alıyoruz; elektronik tasarım ve otomasyon yetkinliklerini birleştiriyoruz."
+            },
+            "ag-bobin-sarim-makinesi": {
+                "materials": [
+                    "Yassı Bakır İletken",
+                    "Yassı Alüminyum İletken",
+                    "Kâğıt İzolasyon"
+                ],
+                "materialsBody": "Tek veya birden fazla paralel yassı iletkenle sarım yapılabilir. İletken tipi ve kesiti, makine tasarlanırken üretilecek bobine göre belirlenir."
+            },
+            "yg-bobin-sarim-makinesi": {
+                "materials": [
+                    "Emaye Bakır Tel",
+                    "Emaye Alüminyum Tel",
+                    "Katman İzolasyon Kâğıdı"
+                ],
+                "materialsBody": "İnce emaye tel, kaplaması zarar görmeden sarılmalıdır. Tel yolu ve gerginlik düzeni, kullanılacak tel çapı aralığına göre seçilir."
+            },
+            "ag-folyo-sarim-makinesi": {
+                "materials": [
+                    "Bakır Folyo",
+                    "Alüminyum Folyo",
+                    "İzolasyon Filmi ve Kâğıdı"
+                ],
+                "materialsBody": "Folyo ve izolasyon ayrı açıcılardan beslenir. Açıcı sayısı ve genişliği, kullanılacak malzeme rulolarına göre planlanır."
+            },
+            "yg-folyo-sarim-makinesi": {
+                "materials": [
+                    "Dar Alüminyum Folyo",
+                    "Dar Bakır Folyo",
+                    "İzolasyon Filmi"
+                ],
+                "materialsBody": "Dar folyo şeritler ve aralarındaki izolasyon filmi birlikte sarılır. Şerit genişliği ve disk sayısı bobin tasarımından gelir."
+            },
+            "kenar-sarim-makinesi": {
+                "materials": [
+                    "Yassı Bakır İletken",
+                    "Yassı Alüminyum İletken",
+                    "Emaye Yassı Tel"
+                ],
+                "materialsBody": "İletkenin bükülürken kırışmaması ve incelmemesi için kesit oranı ile büküm yarıçapı birlikte değerlendirilir."
+            },
+            "masaustu-bobin-sarim-makinesi": {
+                "materials": [
+                    "İnce Emaye Tel",
+                    "Plastik Karkas",
+                    "İzolasyon Bandı"
+                ],
+                "materialsBody": "Küçük çaplı emaye teller ve farklı karkas biçimleriyle çalışacak bağlama aparatları kullanılır."
+            },
+            "toroid-nuve-sarim-makinesi": {
+                "materials": [
+                    "Silisli Çelik Şerit",
+                    "Amorf Şerit",
+                    "Nanokristal Şerit"
+                ],
+                "materialsBody": "Manyetik şeritler mekanik zorlanmaya duyarlıdır. Şerit yolu ve gerginlik, malzemenin özelliklerini koruyacak şekilde ayarlanır."
+            },
+            "toroid-bobin-sarim-makinesi": {
+                "materials": [
+                    "Emaye Bakır Tel",
+                    "İzolasyon Bandı",
+                    "Toroid Nüve"
+                ],
+                "materialsBody": "Mekik ölçüsü, nüvenin iç çapına ve tel kesitine göre seçilir. Aynı prensip izolasyon bandı sarımı için de kullanılabilir."
+            },
+            "boy-kesme-hatti": {
+                "materials": [
+                    "Yönlendirilmiş Silisli Sac",
+                    "Yönlendirilmemiş Silisli Sac"
+                ],
+                "materialsBody": "Rulo genişliği, sac kalınlığı ve kesim biçimi hattın yerleşimini belirler."
+            },
+            "kademeli-izolasyonlu-yg-sarim": {
+                "materials": [
+                    "Emaye Tel",
+                    "İzolasyon Kâğıdı",
+                    "İzolasyon Filmi"
+                ],
+                "materialsBody": "Tel ve izolasyon beslemesi eşgüdümlü çalışır. İzolasyonun kademe planı bobin tasarımından alınır."
             }
         },
         "serviceDetail": {
@@ -597,7 +732,9 @@
             "formSubmitting": "Gönderiliyor...",
             "formSuccess": "Talebiniz alındı, en kısa sürede dönüş yapacağız.",
             "formError": "Bir hata oluştu, lütfen tekrar deneyin ya da bize doğrudan e-posta gönderin.",
-            "backToServices": "Hizmetlere Dön"
+            "backToServices": "Hizmetlere Dön",
+            "maintenanceScopeTitle": "Bakım Kapsamı",
+            "maintenanceTitle": "Bakım ve Onarım Hizmeti"
         },
         "kzOverrides": {
             "boruDonatim": {
@@ -1108,5 +1245,179 @@
         "title": "Türkiye'den Kazakistan'a",
         "subtitle": "Tecrübe ve teknoloji köprümüzü anlatan kısa tanıtım filmimiz.",
         "playLabel": "Videoyu oynat"
+    },
+    "transwind": {
+        "region": "Kazakistan",
+        "language": "Dil",
+        "getQuote": "Teklif alın",
+        "machine": "Makine",
+        "seeMachines": "Makineleri inceleyin",
+        "machinesTitle": "Makineler",
+        "allMachines": "Tüm makineler",
+        "heroTitle": "Trafo üretimi için sarım makineleri",
+        "heroText": "Bobin, folyo ve toroid sarım makineleri ile nüve sacı kesme hatları.",
+        "quoteText": "Üreteceğiniz bobinin ölçülerini ve iletken tipini yazın, size uygun makineyle dönüş yapalım.",
+        "operator": "Bu site Aquatic tarafından işletilmektedir. Transwind adı ve markası Transwind Technologies Private Limited'e aittir.",
+        "features": {
+            "hmi": "PLC kontrol sistemi. Yüzlerce sarım programı saklanabilir; tüm hareketler operatör tarafından elle de kumanda edilebilir.",
+            "headstock": "Bobinin sarıldığı mandrel, prosesi yöneten operatör ekranı ve sarım ünitesini destekleyen karşı puntadan oluşur.",
+            "tailAlign": "Mandrelin tam hizada kalmasını sağlar.",
+            "tailUnload": "Sarılan bobinin kolay boşaltılması için tasarlanmıştır; mandrelin tam hizada kalmasını da sağlar.",
+            "tailSwivel": "Mandreli hizada tutar. Pnömatik silindirli döner karşı punta ile sunulur.",
+            "tailFace": "Mandreli hizada tutar. Yatay hareketli, aynalı ağır hizmet karşı puntası bobinlerin kolay takılıp çıkarılmasını sağlar.",
+            "tailBench": "Döner hareketli ağır hizmet karşı puntası bobinlerin kolay takılıp çıkarılmasını sağlar ve mandreli hizada tutar. Yatay hareket elle yapılır.",
+            "bobbinRack": "Ham maddenin yüklendiği ünite. Zemine monte yatay makara yükleyici, ihtiyaca göre belirlenen sayıda makara alır; her birinde pnömatik disk frenli gergi mili bulunur.",
+            "bobbinRail": "Ham maddenin yüklendiği ünite. Makara sayısı özelleştirilebilir; kılavuz sistemi ray üzerinde sağa sola serbestçe hareket eder.",
+            "mandrelExpand": "Bobinin sarıldığı parça. Genişleyebilir yuvarlak (en fazla 300 mm çap) veya oblong/oval mandrel ile sunulur.",
+            "mandrelEdge": "Bobinin sarıldığı ünite; istenen tasarıma göre kenar sarım yapacak şekilde tasarlanır.",
+            "wireGuide": "İletkeni makara açıcıdan sarım ünitesine yönlendirir; farklı iletkenlere uygun makaralardan oluşur.",
+            "traverse": "Sarım boyunca iletkenin hareketini sağlar.",
+            "traverseTension": "Sarım boyunca iletkenin hareketini sağlar; kapalı çevrim tork modlu kontrol gerginliği sabit tutar.",
+            "traverseServo": "Ekrana girilen iletken kalınlığına göre çalışır; karşı punta hareketiyle senkron bir AC servo motorla sürülür.",
+            "press": "Sarım sırasında iletkeni kavrar. Gezdirme ünitesine sabitlenir ve PLC ile otomatik çalışır.",
+            "foilCutter": "Hareketli makaralarla desteklenen çapraz makas tipi kesici folyoyu esnetmeden keser. Baranın bobindeki konumuna göre programlanan noktada otomatik kesim yapar.",
+            "foilFeeder": "İlk folyo ayarında ve çevrim sonundaki kesimden sonra folyoyu açıcıdan mandrele taşır. Pnömatik baskı makaralı motorlu ünitelerdir.",
+            "insulationShaft": "İzolasyon malzemesi yüklenir. Folyo sehpasının altına bir veya iki açıcı takılabilir; pnömatik genişleyen mil frenlidir ve kâğıt gerginliği otomatik ayarlanır.",
+            "insulationMulti": "İzolasyon malzemesi yüklenir. Açıcı sayısı özelleştirilebilir; mil elle yüklenir ve motorlu gergi ünitesine sahiptir.",
+            "align": "Otomatik sistem folyonun bir önceki turla aynı hizada kalmasını sağlar. Kapalı çevrimde çalışır; 0,5 mm sapma algılandığında hemen düzeltir.",
+            "weld": "Barayı folyo ucuna kaynatır. Folyo ucu ve bara kaynak aparatında pnömatik silindirlerle sıkıştırılır; kaynak ayarlanan hızda otomatik başlar.",
+            "decoilerHydraulic": "Ham maddenin yüklendiği hidrolik açılır-kapanır açıcı. Kapalı çevrim asenkron redüktörlü motorla sürülerek ana sarım motoruyla en yüksek hat gerginliği sağlanır.",
+            "decoilerTension": "Ham madde yüklenir. Kapalı çevrim tork modlu gergi kontrolü sarım boyunca gerginliği sabit tutar.",
+            "edgeStrip": "Bobin uç izolasyonu için kâğıt şerit uygular. Her iki tarafta üç kâğıt mili, kılavuz ve elle gergi bulunur; vidalı mille bobin genişliğine göre ayarlanır, sağ ve sol bağımsızdır.",
+            "windingUnit": "Bobinin sarıldığı ünite; AC asenkron motor ve paralel milli redüktörle tahrik edilir.",
+            "burr": "Folyo uçlarını düzleştirir. Açılı yerleştirilen makaralar yanal olarak ayarlanabilir; çapağın izolasyona zarar vermesinden kaynaklanan trafo arızalarını azaltır.",
+            "benchController": "Makinenin üstüne monte, mikrodenetleyicili kompakt kumanda. 499 program hafızası, günlük üretim sayacı ve elektrik kesintisine karşı yedekleme.",
+            "benchHead": "0,25 HP 180 VDC kalıcı mıknatıslı motor kayışla tahrik eder. Program bitince manyetik fren makineyi durdurur; titreşim takozları ve step motorlu dahili gezdirme bulunur.",
+            "benchGuide": "Teli besleme sırasında yönlendirir ve uygun gerginliği verir. Gergi kolundaki mikro anahtar tel koparsa makineyi durdurur.",
+            "stripFeeder": "Şerit ham maddeyi sarım ünitesine besler.",
+            "punch": "Sarımın başında kavrama sağlamak için silisli sacın başlangıç ucuna delik açar.",
+            "centering": "Silisli sacın sarım boyunca hizada kalmasını sağlar.",
+            "head": "Sarımın ana parçasıdır ve ürüne göre tasarlanır. Ferrit nüvelerde kızak ve kayışlı, silisli sac nüvelerde kayış ve dişlili kafa kullanılır.",
+            "shuttle": "İletkenin yüklendiği magazin; nüve ölçüsüne ve sarılacak tur sayısına göre özelleştirilir.",
+            "coreRollers": "Sarım boyunca nüveyi kavrar ve programlanan adımda döndürür. PU kaplı alüminyum makaralar sıkı ve kolay kavrama sağlar.",
+            "touch": "PLC tabanlı kontrol sistemi ve 4 inç renkli dokunmatik ekran.",
+            "servoFeed": "Hassas kademe enkoderi, AC servo sistem ve PLC ile besleme boyunda yüksek doğruluk sağlar.",
+            "punchShear": "Tüm lamellere bir veya birkaç delik açar; delik aralığı programlanabilir. Makas ünitesi sacı keser.",
+            "loop": "Tampon çukurundaki sac kavisinin yüksekliğini ölçerek beslemeyi kontrol eder.",
+            "gradedFeed": "İzolasyon kâğıdını besler. Kademeli katman izolasyonu için şerit sayısı özelleştirilebilir; ilk bobinde tanımlanan boylar sonraki bobinlerde makine tarafından uygulanır.",
+            "stitch": "İzolasyon kâğıdını sarılan bobinin uçlarına diker.",
+            "flatten": "Ham iletkeni sarımdan önce yassıltır ve doğrultur."
+        },
+        "supply": {
+            "title": "Üretici: Transwind",
+            "body": "Bu makineyi Transwind üretir. Aquatic talebinizi alır, bobin ölçülerinizi ve ihtiyacınızı netleştirir, teklif sürecini yürütür.",
+            "materialsTitle": "İşlenen Malzemeler",
+            "relatedTitle": "Diğer Transwind Makineleri"
+        },
+        "menu": "Menüyü aç",
+        "closeMenu": "Menüyü kapat",
+        "howTitle": "Nasıl çalışır",
+        "finderTitle": "Hangi makineye ihtiyacınız var?",
+        "namePlaceholder": "Adınız ve soyadınız",
+        "machinePlaceholder": "Makine seçin",
+        "messagePlaceholder": "Bobin ölçüleri, iletken tipi veya proje notlarınızı yazın",
+        "componentsTitle": "Makinelerin temel bileşenleri",
+        "componentsText": "Donanım makineye göre değişir; her makinenin kapsamını kendi sayfasında bulabilirsiniz.",
+        "overview": "Genel bakış",
+        "sectionFeatures": "Özellikler",
+        "materials": "Malzemeler",
+        "quoteNav": "Teklif",
+        "unitCol": "Ünite",
+        "scopeCol": "Kapsam ve işlev",
+        "equipmentTitle": "Donanım kapsamı",
+        "breadcrumb": "İçerik yolu",
+        "sections": "Sayfa bölümleri",
+        "whatsapp": "WhatsApp",
+        "whatsappLong": "WhatsApp'tan yazın",
+        "whatsappMessage": "Merhaba, Transwind sarım makineleri hakkında bilgi almak istiyorum.",
+        "whatsappMachine": "Merhaba, {{machine}} hakkında bilgi almak istiyorum.",
+        "step": "Adım",
+        "units": {
+            "plc": "PLC kumanda",
+            "tailstock": "Karşı punta",
+            "bobbinDecoiler": "Makara açıcı",
+            "wireGuide": "Tel kılavuzu",
+            "traverse": "Gezdirme ünitesi",
+            "tension": "Gerginlik kontrolü",
+            "foilCutter": "Otomatik folyo kesici",
+            "foilFeeder": "Folyo besleme",
+            "insulation": "Ayrı izolasyon açıcıları",
+            "align": "Otomatik kenar hizalama",
+            "weld": "Bara kaynak ünitesi",
+            "edgeStrip": "Kenar izolasyon ünitesi",
+            "burr": "Çapak ezme makaraları",
+            "servoTraverse": "Servo gezdirme",
+            "press": "Hidrolik baskı",
+            "expandMandrel": "Mandrel seçenekleri",
+            "highSpeed": "Sarım hızı",
+            "memory": "Program hafızası",
+            "wireBreak": "Tel kopma sensörü",
+            "punch": "Delik zımbası",
+            "centering": "Merkezleme ünitesi",
+            "stripFeeder": "Şerit besleme",
+            "head": "Sarım kafası",
+            "shuttle": "Mekik",
+            "coreRollers": "Nüve döndürme makaraları",
+            "touch": "Dokunmatik ekran",
+            "servoFeed": "Servo sürme",
+            "punchShear": "Zımba ve makas",
+            "loop": "Tampon çukuru kontrolü",
+            "gradedFeed": "Kademeli izolasyon besleme",
+            "stitch": "İzolasyon dikme ünitesi",
+            "flatten": "Yassıltma ünitesi",
+            "headstock": "Ön punta (sarım başlığı)",
+            "mandrel": "Mandrel",
+            "controller": "Kumanda ünitesi",
+            "decoiler": "Rulo açıcı",
+            "windingUnit": "Sarım ünitesi"
+        },
+        "types": {
+            "coil": "Bobin sarım",
+            "foil": "Folyo sarım",
+            "toroid": "Toroid sarım",
+            "cutting": "Sac kesme"
+        },
+        "steps": [
+            {
+                "title": "Bobin ölçülerinizi gönderin",
+                "text": "Bobin boyutlarını, iletken kesitini ve hedeflediğiniz üretim miktarını yazın."
+            },
+            {
+                "title": "Uygun makineyi belirleyelim",
+                "text": "Ölçülerinize uyan makineyi ve gereken ek üniteleri birlikte netleştirelim."
+            },
+            {
+                "title": "Teklifinizi alın",
+                "text": "Aquatic, teknik kapsamı ve fiyat teklifini size iletir."
+            }
+        ],
+        "quoteTitle": "Fiyat teklifi alın",
+        "quoteSubmit": "Teklif iste",
+        "materialsTitle": "İşlenen malzemeler",
+        "relatedTitle": "Benzer makineler",
+        "intro": {
+            "kenarSarim": "Yassı veya profil tel sarmaya yönelik özel makine; güç endüktörleri, şok bobinleri ve kenar sarımlı yassı tel kullanan ürünler için optimize edilmiştir.",
+            "masaustu": "Yüksek hızlı, çift iş milli, yandan yüklemeli kompakt masaüstü makine. Makaralı bobinler, küçük trafolar, endüktör, solenoid, röle ve sensör bobinlerinin seri üretiminde kullanılır; 8000 dev/dk hız çevrim süresini kısaltır.",
+            "ygFolyo": "Döküm reçineli (kuru tip) trafolar olarak da bilinen trafoların yüksek gerilim bobinlerini sarmak için tasarlanmıştır.",
+            "toroidBobin": "Hassas sarımlı bobinler üretir. Renkli dokunmatik ekranlı, kullanımı kolay PLC kumandası vardır; yüksek hızlıdır ve nüvelerin takılıp çıkarılması zahmetsizdir.",
+            "toroidNuve": "Trafo bobinlerine ait nüveleri sarmak için tasarlanmıştır.",
+            "boyKesme": "Silisli (CRGO) sacları kesmek ve delmek için kullanılır."
+        },
+        "suitableCoils": "Uygun bobin tipleri"
+    },
+    "mobile": {
+        "menu": "Menü",
+        "openMenu": "Menüyü aç",
+        "closeMenu": "Menüyü kapat",
+        "language": "Dil",
+        "quote": "Teklif Al",
+        "ourServices": "Hizmetlerimiz",
+        "allServices": "Tüm hizmetler",
+        "viewAll": "Tümünü gör",
+        "allPhotos": "Tüm fotoğraflar ({{count}})",
+        "searchProducts": "Ürün veya kategori ara",
+        "noResults": "Aramanıza uygun ürün bulunamadı.",
+        "showMore": "Daha fazla göster ({{count}})",
+        "backToProducts": "Ürünlere dön"
     }
 }

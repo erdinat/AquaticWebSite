@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Row, Col, Card, Layout, Menu, Empty, Pagination } from 'antd';
 import { DownOutlined, UpOutlined, AppstoreOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import PageHero from '../components/common/PageHero';
+import { useIsMobile } from '../hooks/useIsMobile';
+import MobileProducts from '../mobile/MobileProducts';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import PageSEO from '../components/common/PageSEO';
 import imgHero from '../assets/images/products.webp';
@@ -22,6 +24,7 @@ const ProductsPage = () => {
     const PAGE_SIZE = 6;
 
     useRevealAnimation();
+    const isMobile = useIsMobile();
 
     const toggleExpand = (id) => {
         setExpandedProduct((prev) => (prev === id ? null : id));
@@ -73,6 +76,8 @@ const ProductsPage = () => {
         (currentPage - 1) * PAGE_SIZE,
         currentPage * PAGE_SIZE
     );
+
+    if (isMobile) return <MobileProducts />;
 
     return (
         <div className="products-page">

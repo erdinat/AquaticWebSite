@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import PageHero from '../components/common/PageHero';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import PageSEO from '../components/common/PageSEO';
 import { Row, Col, Timeline, Collapse } from 'antd';
@@ -74,6 +75,7 @@ const CorporatePage = () => {
 
     /* Scroll-triggered reveal animations */
     useRevealAnimation();
+    const isMobile = useIsMobile();
 
     /* Scroll to section based on hash (from header dropdown) */
     useEffect(() => {
@@ -146,7 +148,7 @@ const CorporatePage = () => {
                         <Col xs={24} lg={12} className="reveal delay-1">
                             <div className="premium-timeline-wrapper">
                                 <Timeline
-                                    mode="alternate"
+                                    mode={isMobile ? 'start' : 'alternate'}
                                     items={[
                                         '2019',
                                         '2020',

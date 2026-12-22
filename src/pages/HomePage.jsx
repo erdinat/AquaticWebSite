@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import { useIsMobile } from '../hooks/useIsMobile';
+import MobileHome from '../mobile/MobileHome';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import PageSEO from '../components/common/PageSEO';
 import { useTranslation } from 'react-i18next';
@@ -91,6 +93,7 @@ const GALLERY_IMAGES = Array.from(
 const HomePage = () => {
     const { t, i18n } = useTranslation();
     const navigate = useLocalizedNavigate();
+    const isMobile = useIsMobile();
 
     /* Intersection observer for animations */
     useRevealAnimation({ threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
@@ -119,11 +122,12 @@ const HomePage = () => {
     /* Rotating hero background + copy */
     const [heroSlide, setHeroSlide] = useState(0);
     useEffect(() => {
+        if (isMobile) return undefined;
         const id = setInterval(() => {
             setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
         }, HERO_SLIDE_INTERVAL);
         return () => clearInterval(id);
-    }, []);
+    }, [isMobile]);
     const activeSlideKey = HERO_SLIDES[heroSlide].i18nKey;
     // aquatic.kz avoids the literal "Savunma Sanayi" (Defense Industry)
     // wording in the hero rotation — same background photo, different
@@ -417,6 +421,79 @@ const HomePage = () => {
        the next up to 4 render as a compact list beside it. */
     const featuredNewsItem = newsItems[0] || null;
     const listNewsItems = newsItems.slice(1, 5);
+
+    const lightbox = galleryIndex !== null && (
+        <div
+            className="home-gallery-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('gallery.title')}
+            onClick={() => setGalleryIndex(null)}
+        >
+            <button
+                type="button"
+                className="home-gallery-lightbox-close"
+                aria-label={t('gallery.closeLabel')}
+                onClick={() => setGalleryIndex(null)}
+            >
+                <CloseOutlined />
+            </button>
+            <button
+                type="button"
+                className="home-gallery-lightbox-arrow home-gallery-lightbox-arrow--prev"
+                aria-label={t('categoryShowcase.prev')}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setGalleryIndex((i) => (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+                }}
+            >
+                <LeftOutlined />
+            </button>
+            <img
+                src={GALLERY_IMAGES[galleryIndex]}
+                alt=""
+                className="home-gallery-lightbox-img"
+                onClick={(e) => e.stopPropagation()}
+            />
+            <button
+                type="button"
+                className="home-gallery-lightbox-arrow home-gallery-lightbox-arrow--next"
+                aria-label={t('categoryShowcase.next')}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setGalleryIndex((i) => (i + 1) % GALLERY_IMAGES.length);
+                }}
+            >
+                <RightOutlined />
+            </button>
+        </div>
+    );
+
+    if (isMobile) {
+        // One still photo instead of the rotation: aquatic.kz leads with machinery
+        const isKz = isKzDomain();
+        return (
+            <MobileHome
+                heroImage={isKz ? imgHeroMachinery : imgHeroBg}
+                heroSlogan={t(isKz ? 'hero.slides.makina.slogan' : 'hero.slogan')}
+                heroSubtitle={t(isKz ? 'hero.slides.makina.subtitle' : 'hero.subtitle')}
+                stats={stats}
+                catalogs={activeCatalogs}
+                galleryImages={GALLERY_IMAGES}
+                onOpenPhoto={setGalleryIndex}
+                news={newsItems.slice(0, 4)}
+                newsLoading={newsLoading}
+                brands={marqueeBrands}
+                video={{
+                    playing: kzVideoPlaying,
+                    src: kzVideoSrc,
+                    poster: kzVideoPoster,
+                    onPlay: () => setKzVideoPlaying(true),
+                }}
+                lightbox={lightbox}
+            />
+        );
+    }
 
     return (
         <div className="home-page">
@@ -995,53 +1072,7 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* ===== PHOTO ALBUM LIGHTBOX ===== */}
-            {galleryIndex !== null && (
-                <div
-                    className="home-gallery-lightbox"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={t('gallery.title')}
-                    onClick={() => setGalleryIndex(null)}
-                >
-                    <button
-                        type="button"
-                        className="home-gallery-lightbox-close"
-                        aria-label={t('gallery.closeLabel')}
-                        onClick={() => setGalleryIndex(null)}
-                    >
-                        <CloseOutlined />
-                    </button>
-                    <button
-                        type="button"
-                        className="home-gallery-lightbox-arrow home-gallery-lightbox-arrow--prev"
-                        aria-label={t('categoryShowcase.prev')}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            setGalleryIndex((i) => (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
-                        }}
-                    >
-                        <LeftOutlined />
-                    </button>
-                    <img
-                        src={GALLERY_IMAGES[galleryIndex]}
-                        alt=""
-                        className="home-gallery-lightbox-img"
-                        onClick={(e) => e.stopPropagation()}
-                    />
-                    <button
-                        type="button"
-                        className="home-gallery-lightbox-arrow home-gallery-lightbox-arrow--next"
-                        aria-label={t('categoryShowcase.next')}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            setGalleryIndex((i) => (i + 1) % GALLERY_IMAGES.length);
-                        }}
-                    >
-                        <RightOutlined />
-                    </button>
-                </div>
-            )}
+            {lightbox}
         </div>
     );
 };

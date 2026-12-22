@@ -17,7 +17,7 @@ const ServicesPage = () => {
 
     const serviceGroups = getActiveServiceGroups();
     /* .svc-category-grid's bento layout (nth-child(1)/(6) tall bookends) is
-       hard-coded for exactly 6 cards — on aquatic.kz there are only 4, so it
+       hard-coded for the .com.tr card count — aquatic.kz has only 5, so it
        renders lopsided. This modifier swaps in a plain, equal 2-up grid. */
     const isKzGrid = isKzDomain();
 

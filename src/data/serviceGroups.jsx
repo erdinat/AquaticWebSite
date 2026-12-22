@@ -1,6 +1,6 @@
 /* Shared by ServicesPage.jsx (category picker grid) and
-   ServiceCategoryPage.jsx (a single category's own page) so the 6
-   categories × 27 items × icon assignments live in exactly one place. */
+   ServiceCategoryPage.jsx (a single category's own page) so the 7
+   categories × 37 items × icon assignments live in exactly one place. */
 import {
     RocketOutlined,
     ThunderboltOutlined,
@@ -111,6 +111,25 @@ export const SERVICE_GROUPS = [
             { key: 'otomasyonEntegrasyon', icon: <DashboardOutlined />, slug: 'otomasyon-entegrasyon' },
         ],
     },
+    {
+        key: 'bobinSarim',
+        icon: <SettingOutlined />,
+        color: 'var(--color-primary)',
+        gradient: 'linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))',
+        image: '/images/services/quote/trafo-ekipmanlari-materials.webp',
+        items: [
+            { key: 'agBobin', icon: <ToolOutlined />, slug: 'ag-bobin-sarim-makinesi' },
+            { key: 'ygBobin', icon: <ThunderboltOutlined />, slug: 'yg-bobin-sarim-makinesi' },
+            { key: 'agFolyo', icon: <LayoutOutlined />, slug: 'ag-folyo-sarim-makinesi' },
+            { key: 'ygFolyo', icon: <DeploymentUnitOutlined />, slug: 'yg-folyo-sarim-makinesi' },
+            { key: 'kenarSarim', icon: <ControlOutlined />, slug: 'kenar-sarim-makinesi' },
+            { key: 'masaustu', icon: <SettingOutlined />, slug: 'masaustu-bobin-sarim-makinesi' },
+            { key: 'toroidNuve', icon: <RadarChartOutlined />, slug: 'toroid-nuve-sarim-makinesi' },
+            { key: 'toroidBobin', icon: <DashboardOutlined />, slug: 'toroid-bobin-sarim-makinesi' },
+            { key: 'boyKesme', icon: <ScissorOutlined />, slug: 'boy-kesme-hatti' },
+            { key: 'kademeliYg', icon: <BuildOutlined />, slug: 'kademeli-izolasyonlu-yg-sarim' },
+        ],
+    },
 ];
 
 export const VALID_SERVICE_KEYS = SERVICE_GROUPS.map((g) => g.key);
@@ -150,6 +169,8 @@ function buildKzServiceGroups() {
     const sualtiTeknolojileri = SERVICE_GROUPS.find((g) => g.key === 'sualtiTeknolojileri');
     const elektronikOtomasyon = SERVICE_GROUPS.find((g) => g.key === 'elektronikOtomasyon');
 
+    const bobinSarim = SERVICE_GROUPS.find((g) => g.key === 'bobinSarim');
+
     const endustriKept = endustri.items.filter((i) => !KZ_MAKINA_FRONT_KEYS.includes(i.key));
     const endustriItemsMovedToMakina = endustri.items
         .filter((i) => KZ_MAKINA_FRONT_KEYS.includes(i.key))
@@ -184,11 +205,12 @@ function buildKzServiceGroups() {
         { ...makina, items: [...endustriItemsMovedToMakina, ...makina.items] },
         { ...endustri, items: [...endustriKept, ...denizcilikItemsMovedToEndustri] },
         elektronikOtomasyon,
+        bobinSarim,
     ];
 }
 
 /** The category list to actually render — identical to SERVICE_GROUPS
- * everywhere except aquatic.kz, where it's the reshuffled 4-category version
+ * everywhere except aquatic.kz, where it's the reshuffled 5-category version
  * above. Always call this instead of importing SERVICE_GROUPS directly in
  * page components, so the .kz behavior stays centralized in one place. */
 export function getActiveServiceGroups() {

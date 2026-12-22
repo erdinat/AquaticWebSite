@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next';
 import LocalizedLink from '../common/LocalizedLink';
 import { Row, Col, Space, Divider } from 'antd';
 import { EnvironmentOutlined, PhoneOutlined, MailOutlined, RightOutlined } from '@ant-design/icons';
-import { isKzDomain } from '../../i18n/langRouting';
+import { getContactEmail } from '../../data/contactInfo';
 import AquaticLogo from '../../assets/images/logo.webp';
 
 const AppFooter = () => {
     const { t } = useTranslation();
-    const contactEmail = isKzDomain() ? 'bilgi@aquatic.com.kz' : 'bilgi@aquatic.com.tr';
+    const contactEmail = getContactEmail();
 
     const quickLinks = [
         { label: t('nav.home'), path: '/' },

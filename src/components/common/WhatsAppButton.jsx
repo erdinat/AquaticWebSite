@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WhatsAppOutlined, CloseOutlined } from '@ant-design/icons';
-
-const WHATSAPP_NUMBER = '905335581283'; // +90 533 558 12 83
+import { whatsappHref } from '../../data/contactInfo';
 
 const WhatsAppButton = () => {
     const { t } = useTranslation();
     const [dismissed, setDismissed] = useState(false);
-    const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('whatsapp.message'))}`;
+    const href = whatsappHref(t('whatsapp.message'));
 
     return (
         <div className="whatsapp-widget">

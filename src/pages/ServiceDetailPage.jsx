@@ -13,10 +13,12 @@ import PageSEO from '../components/common/PageSEO';
 import HoneypotField from '../components/common/HoneypotField';
 import { useLocalizedNavigate } from '../hooks/useLocalizedNavigate';
 import LocalizedLink from '../components/common/LocalizedLink';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import { DETAIL_DATA, SLUGS } from '../data/serviceDetailContent';
-import { KZ_ITEM_LABEL_OVERRIDES } from '../data/serviceGroups';
+import { getActiveServiceGroups, KZ_ITEM_LABEL_OVERRIDES } from '../data/serviceGroups';
 import { isKzDomain } from '../i18n/langRouting';
+import { LOGO, MACHINES } from '../transwind/machines';
 import './ServiceDetailPage.css';
 
 const { TextArea } = Input;
@@ -30,6 +32,7 @@ const ServiceDetailPage = () => {
     const [missingImages, setMissingImages] = useState({});
 
     useRevealAnimation();
+    const isMobile = useIsMobile();
 
     const entry = DETAIL_DATA[slug];
     const markImageMissing = (key) =>
@@ -98,7 +101,22 @@ const ServiceDetailPage = () => {
     const detail = t(`services.${categoryKey}.items.${itemKey}.detail`);
     const materials = t(`services.detail.${slug}.materials`, { returnObjects: true });
     const materialsBody = t(`services.detail.${slug}.materialsBody`);
-    const capabilityBody = t(`services.detail.${slug}.capabilityBody`);
+    // Transwind machines are supplied, not made, by Aquatic — the template's
+    // default "our production capability" wording would be untrue for them.
+    const isTranswind = categoryKey === 'bobinSarim';
+    const machine = isTranswind && MACHINES.find((m) => m.detailSlug === slug);
+    const capabilityBody = t(
+        isTranswind ? 'transwind.supply.body' : `services.detail.${slug}.capabilityBody`
+    );
+    let materialsTitleKey = 'services.serviceDetail.materialsTitle';
+    let capabilityTitleKey = 'services.serviceDetail.capabilityTitle';
+    if (isTranswind) {
+        materialsTitleKey = 'transwind.supply.materialsTitle';
+        capabilityTitleKey = 'transwind.supply.title';
+    } else if (entry.maintenanceOnly) {
+        materialsTitleKey = 'services.serviceDetail.maintenanceScopeTitle';
+        capabilityTitleKey = 'services.serviceDetail.maintenanceTitle';
+    }
     // Related = other items in the same category (falls back to any other
     // detail page if the category only has this one item, so the grid is
     // never empty).
@@ -112,6 +130,9 @@ const ServiceDetailPage = () => {
         3
     );
 
+    // Phones show the category as a tappable eyebrow instead of the back link
+    const group = isMobile && getActiveServiceGroups().find((g) => g.items.some((i) => i.slug === slug));
+
     return (
         <div className="service-detail-page">
             <PageSEO titleKey={titleKey} descriptionKey={descKey} path={`/services/${slug}`} />
@@ -124,13 +145,22 @@ const ServiceDetailPage = () => {
             <section className="svcd-hero">
                 <div className="container svcd-hero-grid">
                     <div className="svcd-hero-box reveal">
+                        {isTranswind && <img className="svcd-brand-logo" src={LOGO} alt="Transwind" />}
+                        {group && (
+                            <LocalizedLink
+                                to={`/services/category/${group.key}`}
+                                className="m-eyebrow"
+                            >
+                                {t(group.titleKey || `services.${group.key}.title`)}
+                            </LocalizedLink>
+                        )}
                         <h1 className="svcd-hero-title">{title}</h1>
                         <p className="svcd-hero-desc">{desc}</p>
                         <a href="#svcd-quote" className="svcd-btn">
                             {t('services.serviceDetail.heroBtn')} <ArrowRightOutlined />
                         </a>
                     </div>
-                    <div className="svcd-hero-image">
+                    <div className={`svcd-hero-image${isTranswind ? ' svcd-hero-image--photo' : ''}`}>
                         {!missingImages.hero && (
                             <img
                                 src={entry.heroImage}
@@ -144,11 +174,31 @@ const ServiceDetailPage = () => {
                 </div>
             </section>
 
+            {/* ── Transwind machine units ── */}
+            {machine && (
+                <section className="section svcd-units-section">
+                    <div className="container">
+                        <h2 className="svcd-materials-title">{t('transwind.sectionFeatures')}</h2>
+                        <ul className="svcd-units">
+                            {machine.features.map(({ unit, text, image }) => (
+                                <li key={unit}>
+                                    {image && <img src={image} alt="" loading="lazy" />}
+                                    <div>
+                                        <h3>{t(`transwind.units.${unit}`)}</h3>
+                                        <p>{t(`transwind.features.${text}`)}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+            )}
+
             {/* ── Materials ── */}
             <section className="section svcd-materials-section">
                 <div className="container">
                     <h2 className="svcd-materials-title reveal">
-                        {t('services.serviceDetail.materialsTitle')}
+                        {t(materialsTitleKey)}
                     </h2>
                     <div className="svcd-materials-chips reveal">
                         {Array.isArray(materials) &&
@@ -183,8 +233,12 @@ const ServiceDetailPage = () => {
             <section className="svcd-capability-section">
                 <div className="container svcd-capability-grid reveal">
                     <div className="svcd-capability-box">
-                        <h2 className="svcd-capability-title">
-                            {t('services.serviceDetail.capabilityTitle')}
+                        <h2
+                            className="svcd-capability-title"
+                            // uppercasing in Turkish would write the brand as TRANSWİND
+                            style={isTranswind ? { textTransform: 'none' } : undefined}
+                        >
+                            {t(capabilityTitleKey)}
                         </h2>
                         <p className="svcd-capability-desc">{capabilityBody}</p>
                         <p className="svcd-capability-detail">{detail}</p>
@@ -209,7 +263,11 @@ const ServiceDetailPage = () => {
             <section className="section svcd-related-section">
                 <div className="container">
                     <h2 className="svcd-related-title reveal">
-                        {t('services.serviceDetail.relatedTitle')}
+                        {t(
+                            isTranswind
+                                ? 'transwind.supply.relatedTitle'
+                                : 'services.serviceDetail.relatedTitle'
+                        )}
                     </h2>
                     <div className="svcd-related-grid">
                         {relatedSlugs.map((relSlug, idx) => {

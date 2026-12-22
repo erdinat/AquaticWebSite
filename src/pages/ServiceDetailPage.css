@@ -399,3 +399,45 @@
         font-size: 18px;
     }
 }
+
+/* Transwind machines: real product photos and unit list */
+.svcd-brand-logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    margin-bottom: 16px;
+}
+.svcd-hero-image--photo img {
+    object-fit: contain;
+    background: #fff;
+}
+.svcd-units {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.svcd-units li {
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(10, 61, 98, 0.08);
+}
+.svcd-units img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+.svcd-units li > div {
+    padding: 16px 20px 20px;
+}
+.svcd-units h3 {
+    margin-bottom: 8px;
+    font-size: var(--font-size-h3);
+}
+.svcd-units p {
+    color: var(--color-text-secondary);
+}
