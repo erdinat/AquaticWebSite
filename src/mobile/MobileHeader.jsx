@@ -11,7 +11,7 @@ import {
 } from '@ant-design/icons';
 import LocalizedLink from '../components/common/LocalizedLink';
 import { getActiveServiceGroups } from '../data/serviceGroups';
-import { telHref } from '../data/contactInfo';
+import { getPhoneGroups, telHref } from '../data/contactInfo';
 import { localizePath, splitLangFromPath } from '../i18n/langRouting';
 import AquaticLogo from '../assets/images/logo.webp';
 
@@ -47,7 +47,7 @@ const MobileMenu = ({ lang, barePath, onLanguage, onClose }) => {
         };
     }, []);
 
-    const phone = t('contact.telFax', { returnObjects: true })[0];
+    const phone = getPhoneGroups(t)[0].numbers[0];
 
     return (
         <dialog ref={dialogRef} className="m-menu" aria-label={t('mobile.menu')} onClose={onClose}>

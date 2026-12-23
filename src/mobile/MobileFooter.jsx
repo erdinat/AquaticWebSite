@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { EnvironmentOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
 import LocalizedLink from '../components/common/LocalizedLink';
-import { getContactEmail, telHref } from '../data/contactInfo';
+import { getContactEmail, getPhoneGroups, telHref } from '../data/contactInfo';
 import { isKzDomain } from '../i18n/langRouting';
 import AquaticLogo from '../assets/images/logo.webp';
 
@@ -41,7 +41,7 @@ const MobileFooter = () => {
                 <a href={`mailto:${email}`}>
                     <MailOutlined /> {email}
                 </a>
-                {t('contact.telFax', { returnObjects: true }).map((number) => (
+                {getPhoneGroups(t)[0].numbers.map((number) => (
                     <a key={number} href={telHref(number)}>
                         <PhoneOutlined /> {number}
                     </a>

@@ -5,16 +5,13 @@ import {
     PhoneOutlined,
     WhatsAppOutlined,
 } from '@ant-design/icons';
-import { getContactEmail, telHref, whatsappHref } from '../data/contactInfo';
+import { getContactEmail, getPhoneGroups, telHref, whatsappHref } from '../data/contactInfo';
 
 const MobileContactRows = () => {
     const { t } = useTranslation();
     const email = getContactEmail();
-    const phones = ['telFax', 'mobile'].flatMap((kind) =>
-        t(`contact.${kind}`, { returnObjects: true }).map((number) => ({
-            number,
-            label: t(`contact.${kind}Label`),
-        }))
+    const phones = getPhoneGroups(t).flatMap(({ label, numbers }) =>
+        numbers.map((number) => ({ number, label }))
     );
 
     return (

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import LocalizedLink from '../common/LocalizedLink';
 import { Row, Col, Space, Divider } from 'antd';
 import { EnvironmentOutlined, PhoneOutlined, MailOutlined, RightOutlined } from '@ant-design/icons';
-import { getContactEmail } from '../../data/contactInfo';
+import { getContactEmail, getPhoneGroups } from '../../data/contactInfo';
 import AquaticLogo from '../../assets/images/logo.webp';
 
 const AppFooter = () => {
@@ -126,7 +126,7 @@ const AppFooter = () => {
                                 }}
                             >
                                 <PhoneOutlined style={{ color: 'var(--color-accent-light)' }} />
-                                <span>+90 262 335 17 72 / +90 262 412 24 42</span>
+                                <span>{getPhoneGroups(t)[0].numbers.join(' / ')}</span>
                             </div>
                             <div
                                 style={{

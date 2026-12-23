@@ -12,13 +12,13 @@ import {
     localizePath,
     splitLangFromPath,
 } from '../i18n/langRouting';
+import { KZ_PHONE, telHref, whatsappHref } from '../data/contactInfo';
 import { COIL_IMAGES, LOGO, MACHINES, TYPES } from './machines';
 import './TranswindSite.css';
 
 const LANG_LABELS = { tr: 'Türkçe', en: 'English', ru: 'Русский', kk: 'Қазақша', zh: '中文' };
 const LANG_CODES = { tr: 'TR', en: 'EN', ru: 'RU', kk: 'KZ', zh: '中文' };
 const EMAIL = 'bilgi@aquatic.com.kz';
-const WHATSAPP_NUMBER = '905335581283';
 /* x/y: label position on the components photo, in percent */
 const COMPONENTS = [
     { unit: 'plc', text: 'hmi', x: 12, y: 47 },
@@ -27,7 +27,7 @@ const COMPONENTS = [
     { unit: 'tailstock', text: 'tailUnload', x: 66, y: 76 },
 ];
 const itemKey = (machine, field) => `services.bobinSarim.items.${machine.key}.${field}`;
-const whatsappUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const whatsappUrl = (text) => whatsappHref(text, KZ_PHONE);
 
 const Seo = ({ title, description, noindex }) => {
     const { i18n } = useTranslation();
@@ -172,11 +172,9 @@ const QuoteSection = ({ machine }) => {
                             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                         </dd>
                         <dt>{t('contact.mobileLabel')}</dt>
-                        {t('contact.mobile', { returnObjects: true }).map((phone) => (
-                            <dd key={phone}>
-                                <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
-                            </dd>
-                        ))}
+                        <dd>
+                            <a href={telHref(KZ_PHONE)}>{KZ_PHONE}</a>
+                        </dd>
                         <dt>{t('contact.address')}</dt>
                         <dd className="tw-address">{t('contact.almaty.address')}</dd>
                     </dl>

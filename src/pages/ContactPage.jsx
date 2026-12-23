@@ -20,7 +20,7 @@ import {
     GlobalOutlined,
     ClockCircleOutlined,
 } from '@ant-design/icons';
-import { getContactEmail } from '../data/contactInfo';
+import { getContactEmail, getPhoneGroups, telHref } from '../data/contactInfo';
 import imgHero from '../assets/images/iletisim.webp';
 import './ContactPage.css';
 
@@ -76,7 +76,7 @@ const ContactPage = () => {
 
     /* Office cards show name+address only — phone numbers aren't tied to a
        specific office, they're shown once as a shared block in the sidebar
-       (see contact.telFax/contact.mobile below). */
+       (see getPhoneGroups below). */
     const locations = [
         {
             key: 'headOffice',
@@ -129,63 +129,40 @@ const ContactPage = () => {
                         ) : (
                             <div className="contact-sidebar-panel">
                                 <div className="contact-sidebar-inner">
-                                    <span className="contact-sidebar-label">{t('contact.title')}</span>
+                                    <span className="contact-sidebar-label">
+                                        {t('contact.title')}
+                                    </span>
                                     <h2 className="contact-sidebar-heading">
                                         {t('contact.formTitle')}
                                     </h2>
                                     <p className="contact-sidebar-desc">{t('contact.subtitle')}</p>
 
                                     <div className="contact-info-list">
-                                        <div className="contact-info-item">
-                                            <div className="contact-info-icon">
-                                                <PhoneOutlined />
-                                            </div>
-                                            <div>
-                                                <div className="contact-info-label">
-                                                    {t('contact.telFaxLabel')}
+                                        {getPhoneGroups(t).map(({ label, numbers }) => (
+                                            <div className="contact-info-item" key={label}>
+                                                <div className="contact-info-icon">
+                                                    <PhoneOutlined />
                                                 </div>
-                                                <div className="contact-info-value">
-                                                    {t('contact.telFax', {
-                                                        returnObjects: true,
-                                                    }).map((num, i) => (
-                                                        <span key={num}>
-                                                            {i > 0 && ' / '}
-                                                            <a
-                                                                href={`tel:${num.replace(/\s/g, '')}`}
-                                                                className="contact-info-link"
-                                                            >
-                                                                {num}
-                                                            </a>
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="contact-info-item">
-                                            <div className="contact-info-icon">
-                                                <PhoneOutlined />
-                                            </div>
-                                            <div>
-                                                <div className="contact-info-label">
-                                                    {t('contact.mobileLabel')}
-                                                </div>
-                                                <div className="contact-info-value">
-                                                    {t('contact.mobile', {
-                                                        returnObjects: true,
-                                                    }).map((num, i) => (
-                                                        <span key={num}>
-                                                            {i > 0 && ' / '}
-                                                            <a
-                                                                href={`tel:${num.replace(/\s/g, '')}`}
-                                                                className="contact-info-link"
-                                                            >
-                                                                {num}
-                                                            </a>
-                                                        </span>
-                                                    ))}
+                                                <div>
+                                                    <div className="contact-info-label">
+                                                        {label}
+                                                    </div>
+                                                    <div className="contact-info-value">
+                                                        {numbers.map((num, i) => (
+                                                            <span key={num}>
+                                                                {i > 0 && ' / '}
+                                                                <a
+                                                                    href={telHref(num)}
+                                                                    className="contact-info-link"
+                                                                >
+                                                                    {num}
+                                                                </a>
+                                                            </span>
+                                                        ))}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        ))}
                                         <a
                                             href={`mailto:${contactEmail}`}
                                             className="contact-info-item"

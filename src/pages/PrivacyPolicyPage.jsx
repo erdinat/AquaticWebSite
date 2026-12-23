@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import PageHero from '../components/common/PageHero';
 import PageSEO from '../components/common/PageSEO';
+import { KZ_PHONE } from '../data/contactInfo';
+import { isKzDomain } from '../i18n/langRouting';
 import { useRevealAnimation } from '../hooks/useRevealAnimation';
 import './PrivacyPolicyPage.css';
 
@@ -28,7 +30,11 @@ const PrivacyPolicyPage = () => {
                         sections.map((s, idx) => (
                             <div className="privacy-policy-section reveal" key={idx}>
                                 <h2>{s.title}</h2>
-                                <p>{s.body}</p>
+                                <p>
+                                    {isKzDomain()
+                                        ? s.body.replace('+90 262 412 24 42', KZ_PHONE)
+                                        : s.body}
+                                </p>
                             </div>
                         ))}
                 </div>
